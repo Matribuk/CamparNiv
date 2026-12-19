@@ -35,18 +35,14 @@ struct DimensionsView: View {
                 }
 
                 Button("Enregistrer les dimensions") {
-                    guard
-                        let empattementValue = Double(empattementCm),
-                        let voieValue = Double(voieCm),
-                        empattementValue > 0,
-                        voieValue > 0
-                    else {
+                    switch DimensionsValidator.validate(wheelbaseCm: empattementCm, trackCm: voieCm) {
+                    case .failure:
                         message = "Entrez deux valeurs positives en centimètres."
                         return
+                    case .success(let dimensions):
+                        empattement = dimensions.wheelbase
+                        voie = dimensions.track
                     }
-
-                    empattement = empattementValue / 100
-                    voie = voieValue / 100
                     message = "Dimensions enregistrées."
                 }
                 .frame(maxWidth: .infinity)
