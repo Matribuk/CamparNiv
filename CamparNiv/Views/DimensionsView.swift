@@ -34,7 +34,7 @@ struct DimensionsView: View {
             if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             HStack {
                 TextField(text: text, prompt: Text(verbatim: "400")) { title }
-                    .keyboardType(.numberPad)
+                    .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
                     .accessibilityIdentifier(identifier)
                 Text("cm")
