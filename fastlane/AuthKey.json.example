@@ -1,0 +1,6 @@
+{
+  "key_id": "REMPLACER_PAR_KEY_ID",
+  "issuer_id": "REMPLACER_PAR_ISSUER_ID",
+  "key": "-----BEGIN PRIVATE KEY-----\nREMPLACER_PAR_LE_CONTENU_DU_FICHIER_P8\n-----END PRIVATE KEY-----",
+  "in_house": false
+}
