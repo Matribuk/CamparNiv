@@ -5,6 +5,7 @@ struct CamparNivApp: App {
     private let configuration: LaunchConfiguration
     private let store: UserDefaults
     @StateObject private var motion: MotionManager
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let configuration = LaunchConfiguration()
@@ -19,6 +20,14 @@ struct CamparNivApp: App {
             LevelView(motion: motion)
                 .defaultAppStorage(store)
                 .preferredColorScheme(configuration.demoColorScheme)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Pas de capteur ni de minuteur en arrière-plan.
+            switch phase {
+            case .active: motion.start()
+            case .background: motion.stop()
+            default: break
+            }
         }
     }
 }
