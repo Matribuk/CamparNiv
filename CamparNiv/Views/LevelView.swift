@@ -20,38 +20,57 @@ struct LevelView: View {
         LevelingCalculator.isHorizontal(pitch: motion.pitch, roll: motion.roll)
     }
 
+    /// Hauteur d'une roue, ou `nil` si le capteur est indisponible.
+    private func wheelHeight(_ keyPath: KeyPath<WheelHeights, Double>) -> Double? {
+        motion.isAvailable ? calage[keyPath: keyPath] : nil
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
 
-                    // Inclinaisons
-                    VStack(spacing: 6) {
-                        Text(String(
-                            format: "Avant ↔️ arrière : %.2f°",
-                            motion.pitch
-                        ))
+                    if motion.isAvailable {
+                        // Inclinaisons
+                        VStack(spacing: 6) {
+                            Text(String(
+                                format: "Avant ↔️ arrière : %.2f°",
+                                motion.pitch
+                            ))
 
-                        Text(String(
-                            format: "Gauche ↔️ droite : %.2f°",
-                            motion.roll
-                        ))
+                            Text(String(
+                                format: "Gauche ↔️ droite : %.2f°",
+                                motion.roll
+                            ))
+                        }
+                        .font(.headline.monospacedDigit())
+
+                        // État
+                        Text(horizontal
+                             ? "🟢 HORIZONTAL"
+                             : "🟠 AJUSTER LES CALES")
+                        .font(.title2.bold())
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            horizontal
+                            ? Color.green.opacity(0.15)
+                            : Color.orange.opacity(0.15)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 15))
+                    } else {
+                        // Capteur indisponible : un message plutôt que des zéros trompeurs.
+                        Label(
+                            "Capteur de mouvement indisponible sur cet appareil : les hauteurs de cales ne peuvent pas être calculées.",
+                            systemImage: "exclamationmark.triangle"
+                        )
+                        .font(.headline)
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.orange.opacity(0.15))
+                        .clipShape(RoundedRectangle(cornerRadius: 15))
                     }
-                    .font(.headline.monospacedDigit())
-
-                    // État
-                    Text(horizontal
-                         ? "🟢 HORIZONTAL"
-                         : "🟠 AJUSTER LES CALES")
-                    .font(.title2.bold())
-                    .padding(.vertical, 10)
-                    .frame(maxWidth: .infinity)
-                    .background(
-                        horizontal
-                        ? Color.green.opacity(0.15)
-                        : Color.orange.opacity(0.15)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 15))
 
                     // Photo et quatre roues
                     ZStack {
@@ -59,23 +78,23 @@ struct LevelView: View {
 
                         VStack {
                             HStack(spacing: 14) {
-                                WheelView(name: "AV G", height: calage.frontLeft)
+                                WheelView(name: "AV G", height: wheelHeight(\.frontLeft))
 
                                 Spacer()
                                     .frame(width: 150)
 
-                                WheelView(name: "AV D", height: calage.frontRight)
+                                WheelView(name: "AV D", height: wheelHeight(\.frontRight))
                             }
 
                             Spacer(minLength: 80)
 
                             HStack(spacing: 14) {
-                                WheelView(name: "AR G", height: calage.rearLeft)
+                                WheelView(name: "AR G", height: wheelHeight(\.rearLeft))
 
                                 Spacer()
                                     .frame(width: 150)
 
-                                WheelView(name: "AR D", height: calage.rearRight)
+                                WheelView(name: "AR D", height: wheelHeight(\.rearRight))
                             }
                         }
                         .padding(.horizontal, 8)
