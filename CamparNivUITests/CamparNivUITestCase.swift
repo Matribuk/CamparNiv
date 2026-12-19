@@ -82,13 +82,23 @@ class CamparNivUITestCase: XCTestCase {
     }
 
     /// Remplace le contenu d'un champ texte.
+    ///
+    /// Selon l'appareil, l'appui place le curseur au début ou à la fin du
+    /// texte (aligné à droite) : le nombre est donc sélectionné par un double
+    /// appui, puis remplacé par la saisie. Repli : effacement à la fin.
     @MainActor
     func replaceText(in field: XCUIElement, with text: String) {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        let current = (field.value as? String) ?? ""
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2))
+        field.doubleTap()
         field.typeText(text)
+        if (field.value as? String) != text {
+            let current = (field.value as? String) ?? ""
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2))
+            field.typeText(text)
+        }
+        XCTAssertEqual(field.value as? String, text, "Saisie non prise en compte")
     }
 
     /// Revient à l'écran précédent de la pile de navigation.

@@ -31,8 +31,8 @@ test: ## Tests unitaires et d'intégration (rapides)
 	$(XCB) -scheme CamparNivUnitTests -destination '$(DEST_IPHONE)' test
 
 uitest: ## Tests d'interface sur un iPhone puis un iPad
-	$(XCB) -scheme CamparNiv -destination '$(DEST_IPHONE)' -only-testing:CamparNivUITests test
-	$(XCB) -scheme CamparNiv -destination '$(DEST_IPAD)' -only-testing:CamparNivUITests test
+	$(XCB) -scheme CamparNiv -destination '$(DEST_IPHONE)' -only-testing:CamparNivUITests/CamparNivUITests test
+	$(XCB) -scheme CamparNiv -destination '$(DEST_IPAD)' -only-testing:CamparNivUITests/CamparNivUITests test
 
 screenshots: ## Captures FR/EN sur trois appareils (lane fastlane), puis copies README et site
 	bundle exec fastlane screenshots
