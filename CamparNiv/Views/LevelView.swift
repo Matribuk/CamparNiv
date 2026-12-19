@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Écran principal (ex-ContentView du code d'origine).
 struct LevelView: View {
-    @StateObject private var motion = MotionManager()
+    @ObservedObject var motion: MotionManager
 
     @AppStorage(SettingsKeys.wheelbase) private var empattement = DefaultDimensions.wheelbase
     @AppStorage(SettingsKeys.track) private var voie = DefaultDimensions.track

@@ -11,6 +11,7 @@
 		1ABF2874B62D6A6563608CAC /* CamparNivApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */; };
 		224A03C9160625C220692DCB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3F498922A40A0984A8D4D157 /* Localizable.xcstrings */; };
 		23595D7700C5AB96C93FBB5B /* CamperTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */; };
+		5975E2293D1042E7CC7EA0DB /* LaunchConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA6B105F5BD53BADDBF1D8B /* LaunchConfiguration.swift */; };
 		81EF83E33202F9C16A7EEA8E /* LevelingCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */; };
 		937F09DA41D7D4E6B4B7568A /* SettingsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A82BB9F249EF4FBC236DA1D /* SettingsKeys.swift */; };
 		BA8D4AF58FE6E67235035CAB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */; };
@@ -20,6 +21,7 @@
 		DE4B21766D7967D6BA9F3B90 /* DimensionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BBA8C18FEBEA703ED12565 /* DimensionsView.swift */; };
 		EF4DC59E8FEBD3AA077B3695 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A9BF33847A39E33DFF27BA /* MotionManager.swift */; };
 		F00F34A862242120FE2B9353 /* WheelHeights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */; };
+		FD2C94D4FA56979FC2D95BFF /* MotionProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F57722C1032829781F4498 /* MotionProviding.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,11 +53,13 @@
 		5F6B5F0CFAA0923DE655EA4A /* CamparNivTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6EA9722CFB5D4479C3691C41 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		73C0DCCC8594778E1E4B2028 /* CamparNiv.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CamparNiv.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		79F57722C1032829781F4498 /* MotionProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionProviding.swift; sourceTree = "<group>"; };
 		878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelHeights.swift; sourceTree = "<group>"; };
 		97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamperTopView.swift; sourceTree = "<group>"; };
 		98489DD5228DB9DA3F236286 /* CamparNivUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelingCalculator.swift; sourceTree = "<group>"; };
 		AC870BF0928928EEE84327D4 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		DDA6B105F5BD53BADDBF1D8B /* LaunchConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchConfiguration.swift; sourceTree = "<group>"; };
 		F4358FAB3179B181E0653190 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
 		F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -104,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */,
+				DDA6B105F5BD53BADDBF1D8B /* LaunchConfiguration.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -161,6 +166,7 @@
 			isa = PBXGroup;
 			children = (
 				42A9BF33847A39E33DFF27BA /* MotionManager.swift */,
+				79F57722C1032829781F4498 /* MotionProviding.swift */,
 			);
 			path = Sensors;
 			sourceTree = "<group>";
@@ -296,9 +302,11 @@
 				1ABF2874B62D6A6563608CAC /* CamparNivApp.swift in Sources */,
 				23595D7700C5AB96C93FBB5B /* CamperTopView.swift in Sources */,
 				DE4B21766D7967D6BA9F3B90 /* DimensionsView.swift in Sources */,
+				5975E2293D1042E7CC7EA0DB /* LaunchConfiguration.swift in Sources */,
 				0B47AC1C770A928208994EBE /* LevelView.swift in Sources */,
 				81EF83E33202F9C16A7EEA8E /* LevelingCalculator.swift in Sources */,
 				EF4DC59E8FEBD3AA077B3695 /* MotionManager.swift in Sources */,
+				FD2C94D4FA56979FC2D95BFF /* MotionProviding.swift in Sources */,
 				937F09DA41D7D4E6B4B7568A /* SettingsKeys.swift in Sources */,
 				F00F34A862242120FE2B9353 /* WheelHeights.swift in Sources */,
 				BAF481AE19D08AA377D89EFF /* WheelView.swift in Sources */,

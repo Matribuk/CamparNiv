@@ -1,70 +1,119 @@
 import Foundation
-import CoreMotion
 import Combine
 
 // MARK: - Capteurs de mouvement
+
+/// Filtre les angles du capteur, applique les décalages de calibration et
+/// publie les inclinaisons affichées.
 @MainActor
 final class MotionManager: ObservableObject {
-    private let manager = CMMotionManager()
+    @Published private(set) var pitch: Double = 0
+    @Published private(set) var roll: Double = 0
 
-    @Published var pitch: Double = 0
-    @Published var roll: Double = 0
+    /// Faux si l'appareil ne fournit pas de mesures de mouvement.
+    let isAvailable: Bool
+
+    private let provider: MotionProviding
+    private let defaults: UserDefaults
+    private let seedsFilterWithFirstSample: Bool
 
     private var filteredPitch = 0.0
     private var filteredRoll = 0.0
+    private var hasSample = false
 
-    private var pitchOffset = UserDefaults.standard.double(forKey: SettingsKeys.pitchOffset)
-    private var rollOffset = UserDefaults.standard.double(forKey: SettingsKeys.rollOffset)
+    private var pitchOffset: Double
+    private var rollOffset: Double
 
     private let filter = Leveling.filterCoefficient
+    private var timer: Timer?
 
-    init() {
-        manager.deviceMotionUpdateInterval = Leveling.updateInterval
+    /// - Parameters:
+    ///   - provider: source des angles bruts.
+    ///   - defaults: stockage des décalages de calibration.
+    ///   - seedsFilterWithFirstSample: si vrai (mode démo uniquement), le
+    ///     filtre part de la première mesure au lieu de 0, pour afficher
+    ///     immédiatement la valeur de démonstration.
+    ///   - startsImmediately: démarre les mesures dès la création, comme le
+    ///     code d'origine.
+    init(
+        provider: MotionProviding,
+        defaults: UserDefaults = .standard,
+        seedsFilterWithFirstSample: Bool = false,
+        startsImmediately: Bool = true
+    ) {
+        self.provider = provider
+        self.defaults = defaults
+        self.seedsFilterWithFirstSample = seedsFilterWithFirstSample
+        self.isAvailable = provider.isAvailable
+        self.pitchOffset = defaults.double(forKey: SettingsKeys.pitchOffset)
+        self.rollOffset = defaults.double(forKey: SettingsKeys.rollOffset)
 
-        guard manager.isDeviceMotionAvailable else {
-            return
+        if startsImmediately {
+            start()
         }
+    }
 
-        manager.startDeviceMotionUpdates(
-            using: .xArbitraryZVertical
-        )
+    /// Vrai tant que les mesures et le minuteur tournent.
+    var isRunning: Bool { timer != nil }
 
-        Timer.scheduledTimer(
+    /// Démarre les mesures et le minuteur (sans effet si déjà démarré ou si
+    /// le capteur est indisponible).
+    func start() {
+        guard isAvailable, timer == nil else { return }
+
+        provider.start()
+
+        timer = Timer.scheduledTimer(
             withTimeInterval: Leveling.updateInterval,
             repeats: true
         ) { [weak self] _ in
             // Le minuteur tourne sur la boucle principale.
             MainActor.assumeIsolated {
-            guard let self else { return }
-            guard let data = self.manager.deviceMotion else { return }
-
-            let newPitch = data.attitude.pitch * 180 / .pi
-            let newRoll = data.attitude.roll * 180 / .pi
-
-            self.filteredPitch +=
-            self.filter * (newPitch - self.filteredPitch)
-
-            self.filteredRoll +=
-            self.filter * (newRoll - self.filteredRoll)
-
-            self.pitch = self.filteredPitch - self.pitchOffset
-            self.roll = self.filteredRoll - self.rollOffset
+                self?.tick()
             }
         }
     }
 
+    /// Arrête les mesures et le minuteur.
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        provider.stop()
+    }
+
+    /// Une itération du filtre : lit la mesure brute et met à jour
+    /// les inclinaisons publiées.
+    func tick() {
+        guard let angles = provider.currentAngles() else { return }
+
+        if seedsFilterWithFirstSample && !hasSample {
+            filteredPitch = angles.pitch
+            filteredRoll = angles.roll
+        } else {
+            filteredPitch += filter * (angles.pitch - filteredPitch)
+            filteredRoll += filter * (angles.roll - filteredRoll)
+        }
+        hasSample = true
+
+        pitch = filteredPitch - pitchOffset
+        roll = filteredRoll - rollOffset
+    }
+
+    /// Prend la position actuelle comme référence (inclinaisons à zéro) et
+    /// l'enregistre.
     func calibrate() {
         pitchOffset = filteredPitch
         rollOffset = filteredRoll
 
-        UserDefaults.standard.set(pitchOffset, forKey: SettingsKeys.pitchOffset)
-        UserDefaults.standard.set(rollOffset, forKey: SettingsKeys.rollOffset)
+        defaults.set(pitchOffset, forKey: SettingsKeys.pitchOffset)
+        defaults.set(rollOffset, forKey: SettingsKeys.rollOffset)
 
         pitch = 0
         roll = 0
     }
 
     isolated deinit {
-        manager.stopDeviceMotionUpdates()
+        timer?.invalidate()
+        provider.stop()
     }
 }
