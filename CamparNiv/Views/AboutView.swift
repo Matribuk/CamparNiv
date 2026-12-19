@@ -13,7 +13,7 @@ struct AboutView: View {
     /// Les pages du site existent en français à la racine et en anglais sous `/en/`.
     private func url(_ page: String) -> URL {
         let isFrench = Bundle.main.preferredLocalizations.first?.hasPrefix("fr") ?? true
-        let base = "https://leprest.com/CamparNiv/" + (isFrench ? "" : "en/")
+        let base = "https://matribuk.github.io/CamparNiv/" + (isFrench ? "" : "en/")
         return URL(string: base + page)!
     }
 
