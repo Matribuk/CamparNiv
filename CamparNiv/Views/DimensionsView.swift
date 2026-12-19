@@ -2,74 +2,108 @@ import SwiftUI
 
 // MARK: - Dimensions personnalisables
 struct DimensionsView: View {
+    private enum Message {
+        case invalidValue, wheelbaseOutOfRange, trackOutOfRange, saved
+    }
+
     @AppStorage(SettingsKeys.wheelbase) private var empattement = DefaultDimensions.wheelbase
     @AppStorage(SettingsKeys.track) private var voie = DefaultDimensions.track
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var empattementCm = "400"
     @State private var voieCm = "180"
-    @State private var message = ""
+    @State private var message: Message?
+
+    /// Valeur en mètres affichée en centimètres, avec le séparateur de la langue.
+    private func centimetersText(_ meters: Double) -> String {
+        let formatter = NumberFormatter()
+        formatter.locale = Locale.current
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = false
+        formatter.maximumFractionDigits = 2
+        formatter.minimumFractionDigits = 0
+        return formatter.string(from: NSNumber(value: (meters * 100 * 100).rounded() / 100)) ?? ""
+    }
+
+    private func field(_ title: Text, text: Binding<String>, identifier: String) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout())
+        return layout {
+            title
+            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+            HStack {
+                TextField(text: text, prompt: Text(verbatim: "400")) { title }
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.trailing)
+                    .accessibilityIdentifier(identifier)
+                Text("cm")
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 160)
+        }
+    }
+
+    private func save() {
+        switch DimensionsValidator.validate(wheelbaseCm: empattementCm, trackCm: voieCm, locale: .current) {
+        case .failure(.invalidValue):
+            message = .invalidValue
+        case .failure(.wheelbaseOutOfRange):
+            message = .wheelbaseOutOfRange
+        case .failure(.trackOutOfRange):
+            message = .trackOutOfRange
+        case .success(let dimensions):
+            empattement = dimensions.wheelbase
+            voie = dimensions.track
+            message = .saved
+        }
+    }
+
+    @ViewBuilder
+    private var messageText: some View {
+        switch message {
+        case .invalidValue: Text("Entrez deux valeurs positives en centimètres.")
+        case .wheelbaseOutOfRange: Text("L’empattement doit être compris entre 150 et 800 cm.")
+        case .trackOutOfRange: Text("La voie doit être comprise entre 100 et 300 cm.")
+        case .saved: Text("Dimensions enregistrées.")
+        case nil: EmptyView()
+        }
+    }
 
     var body: some View {
         Form {
             Section("Dimensions du camping-car") {
-                HStack {
-                    Text("Empattement")
-                    Spacer()
-                    TextField("400", text: $empattementCm)
-                        .keyboardType(.numberPad)
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 90)
-                    Text("cm")
-                        .foregroundStyle(.secondary)
-                }
+                field(Text("Empattement"), text: $empattementCm, identifier: "wheelbaseField")
+                field(Text("Voie"), text: $voieCm, identifier: "trackField")
 
-                HStack {
-                    Text("Voie")
-                    Spacer()
-                    TextField("180", text: $voieCm)
-                        .keyboardType(.numberPad)
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 90)
-                    Text("cm")
-                        .foregroundStyle(.secondary)
-                }
+                Button("Enregistrer les dimensions", action: save)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("saveDimensionsButton")
 
-                Button("Enregistrer les dimensions") {
-                    switch DimensionsValidator.validate(wheelbaseCm: empattementCm, trackCm: voieCm) {
-                    case .failure(.invalidValue):
-                        message = "Entrez deux valeurs positives en centimètres."
-                        return
-                    case .failure(.wheelbaseOutOfRange):
-                        message = "L’empattement doit être compris entre 150 et 800 cm."
-                        return
-                    case .failure(.trackOutOfRange):
-                        message = "La voie doit être comprise entre 100 et 300 cm."
-                        return
-                    case .success(let dimensions):
-                        empattement = dimensions.wheelbase
-                        voie = dimensions.track
-                    }
-                    message = "Dimensions enregistrées."
-                }
-                .frame(maxWidth: .infinity)
-
-                if !message.isEmpty {
-                    Text(message)
+                if message != nil {
+                    messageText
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("dimensionsMessage")
                 }
             }
 
             Section("Valeurs actuelles") {
-                LabeledContent("Empattement", value: String(format: "%.2f m", empattement))
-                LabeledContent("Voie", value: String(format: "%.2f m", voie))
+                LabeledContent("Empattement") {
+                    Text("\(empattement, specifier: "%.2f") m")
+                }
+                LabeledContent("Voie") {
+                    Text("\(voie, specifier: "%.2f") m")
+                }
             }
         }
+        .frame(maxWidth: 640)
+        .frame(maxWidth: .infinity)
         .navigationTitle("Dimensions")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            empattementCm = String(Int((empattement * 100).rounded()))
-            voieCm = String(Int((voie * 100).rounded()))
+            empattementCm = centimetersText(empattement)
+            voieCm = centimetersText(voie)
         }
     }
 }
