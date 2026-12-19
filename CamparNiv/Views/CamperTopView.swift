@@ -7,7 +7,6 @@ struct CamperTopView: View {
             .renderingMode(.original)
             .resizable()
             .scaledToFit()
-            .frame(width: 150, height: 290)
             .layoutPriority(1)
             .accessibilityLabel("Camping-car vu de dessus")
     }
