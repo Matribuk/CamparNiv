@@ -7,6 +7,12 @@ struct LevelView: View {
     @AppStorage(SettingsKeys.wheelbase) private var empattement = DefaultDimensions.wheelbase
     @AppStorage(SettingsKeys.track) private var voie = DefaultDimensions.track
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Hauteur mesurée du contenu de l'écran principal (iPhone).
+    @State private var contentHeight: CGFloat = 0
+    /// Hauteur visible de la zone défilante, mesurée.
+    @State private var viewportHeight: CGFloat = 0
 
     var calage: WheelHeights {
         LevelingCalculator.heights(
@@ -41,6 +47,8 @@ struct LevelView: View {
                         .frame(maxWidth: horizontalSizeClass == .regular ? 980 : 640)
                         .frame(maxWidth: .infinity)
                 }
+                .onAppear { viewportHeight = proxy.size.height }
+                .onChange(of: proxy.size.height) { _, height in viewportHeight = height }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -77,13 +85,41 @@ struct LevelView: View {
         } else {
             VStack(spacing: 16) {
                 statusSection
-                if ipadLandscape { landscapeNotice } else { scheme }
+                if ipadLandscape {
+                    landscapeNotice
+                } else {
+                    scheme
+                        .frame(maxHeight: compactSchemeMaxHeight)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { schemeHeight = $0 }
+                }
                 placementHint
                 reminder
                 settingsSection
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
         }
     }
+
+    /// Hauteur mesurée du schéma (iPhone).
+    @State private var schemeHeight: CGFloat = 0
+
+    /// Hauteur de l'écran principal hors schéma, marges verticales
+    /// (2 × 12 pt) comprises. Recalculée à partir des deux dernières
+    /// mesures : la mise en page converge quand le contenu remplit
+    /// exactement la zone visible.
+    private var nonSchemeHeight: CGFloat { contentHeight - schemeHeight + 24 }
+
+    /// iPhone : le schéma rétrécit juste assez (ratio conservé) pour que
+    /// l'écran principal tienne sans défiler, sans descendre sous un
+    /// minimum lisible ; en dessous, l'écran défile. Aux tailles de texte
+    /// d'accessibilité, pas de limite.
+    private var compactSchemeMaxHeight: CGFloat? {
+        guard !dynamicTypeSize.isAccessibilitySize,
+              viewportHeight > 0, contentHeight > 0, schemeHeight > 0 else { return nil }
+        return max(Self.minimumSchemeHeight, viewportHeight - nonSchemeHeight)
+    }
+
+    private static let minimumSchemeHeight: CGFloat = 260
 
     // MARK: Inclinaisons et état
 
