@@ -10,7 +10,13 @@ Application iOS et iPadOS qui indique la hauteur de cale à prévoir pour chaque
 
 ## Aperçu
 
-<!-- Aperçu : ajouté au lot 5 -->
+[![Calage](screenshots/iphone-1.png)](screenshots/iphone-1.png)
+[![À l'horizontale](screenshots/iphone-2.png)](screenshots/iphone-2.png)
+[![Dimensions](screenshots/iphone-3.png)](screenshots/iphone-3.png)
+[![Calibration](screenshots/iphone-4.png)](screenshots/iphone-4.png)
+
+[![iPad](screenshots/ipad-1.png)](screenshots/ipad-1.png)
+[![iPad, mode sombre](screenshots/ipad-2.png)](screenshots/ipad-2.png)
 
 ---
 
@@ -70,14 +76,14 @@ L'essai sur un véhicule réel reste une vérification manuelle.
 
 ## Compilation
 
-Prérequis : Xcode 26, Homebrew, Ruby avec Bundler.
+Prérequis : Xcode 26 ou plus récent (testé avec Xcode 27.1), Homebrew, Ruby avec Bundler.
 
 ```sh
 make setup        # génération XcodeGen, bundle install, hooks Git, gitleaks
 make build        # compilation pour le simulateur iPhone
 make test         # tests unitaires et d'intégration
 make uitest       # tests d'interface iPhone et iPad
-make screenshots  # captures FR et EN, iPhone et iPad, puis copies pour le README
+make screenshots  # captures FR et EN sur trois appareils, puis copies pour le README et le site
 make site         # sert docs/ en local pour relecture
 ```
 
