@@ -1,0 +1,129 @@
+# Fastfile de CamparNiv : version réduite de celui d'Arbore.
+# Prérequis : `bundle install` et fastlane/AuthKey.json copié à la main (jamais commité).
+# Lanes qui envoient quelque chose à Apple : beta, upload_metadata, upload_screenshots, soumettre.
+# Elles demandent une confirmation, sauf si CAMPARNIV_CONFIRM=1 est défini.
+
+default_platform(:ios)
+
+SCHEME_TESTS = "CamparNivUnitTests"
+SCHEME_APP   = "CamparNiv"
+PROJET       = "CamparNiv.xcodeproj"
+# Chemin absolu : fastlane change de dossier courant au démarrage.
+AUTH_KEY     = File.expand_path("AuthKey.json", __dir__)
+
+# Retourne la clé API App Store Connect, ou s'arrête avec un message clair.
+def cle_api
+  unless File.exist?(AUTH_KEY)
+    UI.user_error!(
+      "fastlane/AuthKey.json est introuvable. Copiez-le à la main " \
+      "(gabarit : fastlane/AuthKey.json.example). Il ne doit jamais être commité."
+    )
+  end
+  app_store_connect_api_key(key_filepath: AUTH_KEY)
+end
+
+# Confirmation explicite avant tout envoi à Apple.
+def confirmer(action)
+  return if ENV["CAMPARNIV_CONFIRM"] == "1"
+  UI.user_error!("Envoi annulé.") unless UI.confirm("Cette lane va #{action}. Continuer ?")
+end
+
+def version_app
+  get_version_number(xcodeproj: PROJET, target: SCHEME_APP)
+end
+
+platform :ios do
+  desc "Tests unitaires et d'intégration (rien n'est envoyé)."
+  lane :tests do
+    scan(
+      project: PROJET,
+      scheme: SCHEME_TESTS,
+      device: ENV.fetch("CAMPARNIV_SIM", "iPhone 17e"),
+      clean: false
+    )
+  end
+
+  # La lane `screenshots` (et le Snapfile) viendront ici, au lot 5.
+
+  desc "Affiche le dernier numéro de build TestFlight (lecture seule)."
+  lane :current_build do
+    api_key = cle_api
+    n = latest_testflight_build_number(api_key: api_key, app_identifier: "fr.leprest.camparniv", version: version_app)
+    UI.success("Dernier build TestFlight : #{n}")
+  end
+
+  desc "Compile, signe et envoie sur TestFlight (testeurs internes seulement)."
+  lane :beta do
+    api_key = cle_api
+    confirmer("compiler et envoyer un build sur TestFlight (testeurs internes)")
+    numero = latest_testflight_build_number(api_key: api_key, version: version_app) + 1
+    increment_build_number(xcodeproj: PROJET, build_number: numero)
+    build_app(
+      project: PROJET,
+      scheme: SCHEME_APP,
+      export_method: "app-store",
+      clean: true,
+      output_directory: File.expand_path("builds", __dir__),
+      output_name: "CamparNiv.ipa",
+      xcargs: "-allowProvisioningUpdates"
+    )
+    upload_to_testflight(
+      api_key: api_key,
+      distribute_external: false,       # internes seulement
+      skip_submission: true,
+      skip_waiting_for_build_processing: true
+    )
+    UI.success("Build #{numero} envoyé sur TestFlight.")
+  end
+
+  desc "Envoie les textes de la fiche (brouillon, ni binaire ni captures)."
+  lane :upload_metadata do
+    api_key = cle_api
+    confirmer("envoyer les textes de la fiche App Store (brouillon)")
+    deliver(
+      api_key: api_key,
+      app_version: version_app,
+      metadata_path: File.expand_path("metadata", __dir__),
+      skip_binary_upload: true,
+      skip_screenshots: true,
+      skip_metadata: false,
+      submit_for_review: false,
+      force: true
+    )
+  end
+
+  desc "Envoie les captures de fastlane/screenshots (écrase, ne soumet rien)."
+  lane :upload_screenshots do
+    api_key = cle_api
+    dossier = File.expand_path("screenshots", __dir__)
+    UI.user_error!("Dossier introuvable : #{dossier}") unless Dir.exist?(dossier)
+    confirmer("envoyer les captures d'écran dans le brouillon App Store")
+    deliver(
+      api_key: api_key,
+      app_version: version_app,
+      screenshots_path: dossier,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: false,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      force: true
+    )
+  end
+
+  desc "Soumet à la review une version déjà préparée (publication manuelle)."
+  lane :soumettre do
+    api_key = cle_api
+    confirmer("SOUMETTRE la version #{version_app} à la review Apple")
+    deliver(
+      api_key: api_key,
+      app_version: version_app,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: true,
+      automatic_release: false,         # publication manuelle après acceptation
+      force: true
+    )
+  end
+end
