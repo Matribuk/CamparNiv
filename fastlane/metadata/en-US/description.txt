@@ -1,0 +1,22 @@
+CamparNiv helps you level your motorhome. For each wheel, the app shows the height of the levelling block needed, in centimeters.
+
+How to use it
+• Place your iPhone or iPad flat in the vehicle, with the top of the device pointing to the front of the vehicle.
+• Enter the wheelbase and track of your vehicle, in centimeters.
+• If needed, calibrate the device at its usual position: the displayed tilt returns to zero.
+• Block each wheel to the height shown. A banner appears when the vehicle is level.
+
+Features
+• Block height for all four wheels, based on the measured tilt.
+• Calibration to account for where the device sits.
+• Vehicle dimensions saved on the device.
+• Works on iPhone and iPad, in French and English.
+
+Privacy
+No data collected. No account, no ads, no in-app purchases, and no Internet connection. Your settings stay on your device.
+
+Warning
+The values shown are indicative only. They do not replace a spirit level or your own checks. You remain responsible for levelling and securing your vehicle: parking brake applied, blocks rated for the vehicle's weight, stable ground.
+
+Credits
+CamparNiv was co-written by Jean-Louis Poncet and Antonin Leprest. Published by LEPREST.

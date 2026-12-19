@@ -1,0 +1,9 @@
+CamparNiv has no account, no login, no network access and no in-app purchase. It collects no data.
+
+The app needs the motion sensor of a real iPhone or iPad to display values. On the Simulator, the app shows a message that the sensor is unavailable; this is expected.
+
+How to test on a device:
+1. Launch the app. On first launch a warning screen appears: accept it with the "I understand" button.
+2. The vehicle dimensions default to a wheelbase of 400 cm and a track of 180 cm. They can be changed in the dimensions screen (wheelbase 150-800 cm, track 100-300 cm).
+3. Place the device flat on a surface, with the top of the device pointing toward the front of the vehicle (or toward the top of the surface). Four wheel heights are displayed; tilting the device changes them.
+4. The "Calibrate" button sets the current position as the zero reference.

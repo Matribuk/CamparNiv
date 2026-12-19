@@ -1,0 +1,1 @@
+Première version de CamparNiv : hauteurs de cale des quatre roues à partir de l'inclinaison mesurée, calibration, dimensions du véhicule et avertissement d'utilisation.
