@@ -10,13 +10,17 @@ Application iOS et iPadOS qui indique la hauteur de cale à prévoir pour chaque
 
 ## Aperçu
 
-[![Calage](screenshots/iphone-1.png)](screenshots/iphone-1.png)
-[![À l'horizontale](screenshots/iphone-2.png)](screenshots/iphone-2.png)
-[![Dimensions](screenshots/iphone-3.png)](screenshots/iphone-3.png)
-[![Calibration](screenshots/iphone-4.png)](screenshots/iphone-4.png)
+<p>
+  <a href="screenshots/iphone-1.png"><img src="screenshots/iphone-1.png" width="180" alt="Calage"></a>
+  <a href="screenshots/iphone-2.png"><img src="screenshots/iphone-2.png" width="180" alt="À l'horizontale"></a>
+  <a href="screenshots/iphone-3.png"><img src="screenshots/iphone-3.png" width="180" alt="Dimensions"></a>
+  <a href="screenshots/iphone-4.png"><img src="screenshots/iphone-4.png" width="180" alt="Calibration"></a>
+</p>
 
-[![iPad](screenshots/ipad-1.png)](screenshots/ipad-1.png)
-[![iPad, mode sombre](screenshots/ipad-2.png)](screenshots/ipad-2.png)
+<p>
+  <a href="screenshots/ipad-1.png"><img src="screenshots/ipad-1.png" width="370" alt="iPad"></a>
+  <a href="screenshots/ipad-2.png"><img src="screenshots/ipad-2.png" width="370" alt="iPad, mode sombre"></a>
+</p>
 
 ---
 
