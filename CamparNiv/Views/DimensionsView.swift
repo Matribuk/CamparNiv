@@ -36,8 +36,14 @@ struct DimensionsView: View {
 
                 Button("Enregistrer les dimensions") {
                     switch DimensionsValidator.validate(wheelbaseCm: empattementCm, trackCm: voieCm) {
-                    case .failure:
+                    case .failure(.invalidValue):
                         message = "Entrez deux valeurs positives en centimètres."
+                        return
+                    case .failure(.wheelbaseOutOfRange):
+                        message = "L’empattement doit être compris entre 150 et 800 cm."
+                        return
+                    case .failure(.trackOutOfRange):
+                        message = "La voie doit être comprise entre 100 et 300 cm."
                         return
                     case .success(let dimensions):
                         empattement = dimensions.wheelbase
