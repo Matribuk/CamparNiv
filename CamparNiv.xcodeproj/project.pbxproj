@@ -1,0 +1,614 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B47AC1C770A928208994EBE /* LevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 308FCCB588B35027C9ADCA89 /* LevelView.swift */; };
+		1ABF2874B62D6A6563608CAC /* CamparNivApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */; };
+		224A03C9160625C220692DCB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3F498922A40A0984A8D4D157 /* Localizable.xcstrings */; };
+		23595D7700C5AB96C93FBB5B /* CamperTopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */; };
+		81EF83E33202F9C16A7EEA8E /* LevelingCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */; };
+		937F09DA41D7D4E6B4B7568A /* SettingsKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A82BB9F249EF4FBC236DA1D /* SettingsKeys.swift */; };
+		BA8D4AF58FE6E67235035CAB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */; };
+		BAF481AE19D08AA377D89EFF /* WheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A3994E83A0E31BD06C2671 /* WheelView.swift */; };
+		CB1C7DAF1BE784D5A8A4A291 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AAB715479F996EBD201584 /* CalibrationView.swift */; };
+		D213E2FAE00FA09005F404E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6EA9722CFB5D4479C3691C41 /* Assets.xcassets */; };
+		DE4B21766D7967D6BA9F3B90 /* DimensionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BBA8C18FEBEA703ED12565 /* DimensionsView.swift */; };
+		EF4DC59E8FEBD3AA077B3695 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A9BF33847A39E33DFF27BA /* MotionManager.swift */; };
+		F00F34A862242120FE2B9353 /* WheelHeights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0232D057A644036999EF17CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6697E9AAF8697B9AC9F5513 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A3BB02C9ECD7A203A41506D5;
+			remoteInfo = CamparNiv;
+		};
+		37A337A5D8B17C7708050CA7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6697E9AAF8697B9AC9F5513 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A3BB02C9ECD7A203A41506D5;
+			remoteInfo = CamparNiv;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		19AAB715479F996EBD201584 /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
+		25BBA8C18FEBEA703ED12565 /* DimensionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimensionsView.swift; sourceTree = "<group>"; };
+		2A82BB9F249EF4FBC236DA1D /* SettingsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsKeys.swift; sourceTree = "<group>"; };
+		308FCCB588B35027C9ADCA89 /* LevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelView.swift; sourceTree = "<group>"; };
+		3F498922A40A0984A8D4D157 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		42A9BF33847A39E33DFF27BA /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionManager.swift; sourceTree = "<group>"; };
+		5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamparNivApp.swift; sourceTree = "<group>"; };
+		55A3994E83A0E31BD06C2671 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
+		5F6B5F0CFAA0923DE655EA4A /* CamparNivTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6EA9722CFB5D4479C3691C41 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		73C0DCCC8594778E1E4B2028 /* CamparNiv.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CamparNiv.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelHeights.swift; sourceTree = "<group>"; };
+		97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamperTopView.swift; sourceTree = "<group>"; };
+		98489DD5228DB9DA3F236286 /* CamparNivUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelingCalculator.swift; sourceTree = "<group>"; };
+		AC870BF0928928EEE84327D4 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		F4358FAB3179B181E0653190 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		06A7A6505ACDBCBAF410F281 /* CamparNivUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F4358FAB3179B181E0653190 /* .gitkeep */,
+			);
+			path = CamparNivUITests;
+			sourceTree = "<group>";
+		};
+		0777BC3DDCD4B1DD7D789305 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				19AAB715479F996EBD201584 /* CalibrationView.swift */,
+				97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */,
+				25BBA8C18FEBEA703ED12565 /* DimensionsView.swift */,
+				308FCCB588B35027C9ADCA89 /* LevelView.swift */,
+				55A3994E83A0E31BD06C2671 /* WheelView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		127333291F794D2E1EFF2F6D /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				2A82BB9F249EF4FBC236DA1D /* SettingsKeys.swift */,
+				878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		45BC243F44F49E7EBFD1DB1A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6EA9722CFB5D4479C3691C41 /* Assets.xcassets */,
+				3F498922A40A0984A8D4D157 /* Localizable.xcstrings */,
+				F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		489B7C27207E3B4763B14204 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		71BF0DB7A877FE4D59B660A6 /* CamparNiv */ = {
+			isa = PBXGroup;
+			children = (
+				489B7C27207E3B4763B14204 /* App */,
+				71DC812DD257D257F094AEE4 /* Logic */,
+				127333291F794D2E1EFF2F6D /* Model */,
+				45BC243F44F49E7EBFD1DB1A /* Resources */,
+				EC0999FFF7E40EDF76FDCB6A /* Sensors */,
+				0777BC3DDCD4B1DD7D789305 /* Views */,
+			);
+			path = CamparNiv;
+			sourceTree = "<group>";
+		};
+		71DC812DD257D257F094AEE4 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		964713D3758D007C837D0B2F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73C0DCCC8594778E1E4B2028 /* CamparNiv.app */,
+				5F6B5F0CFAA0923DE655EA4A /* CamparNivTests.xctest */,
+				98489DD5228DB9DA3F236286 /* CamparNivUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C9C11A7781C35474F026BACA /* CamparNivTests */ = {
+			isa = PBXGroup;
+			children = (
+				AC870BF0928928EEE84327D4 /* .gitkeep */,
+			);
+			path = CamparNivTests;
+			sourceTree = "<group>";
+		};
+		CF49316446BFB3CBD1B671D6 = {
+			isa = PBXGroup;
+			children = (
+				71BF0DB7A877FE4D59B660A6 /* CamparNiv */,
+				C9C11A7781C35474F026BACA /* CamparNivTests */,
+				06A7A6505ACDBCBAF410F281 /* CamparNivUITests */,
+				964713D3758D007C837D0B2F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EC0999FFF7E40EDF76FDCB6A /* Sensors */ = {
+			isa = PBXGroup;
+			children = (
+				42A9BF33847A39E33DFF27BA /* MotionManager.swift */,
+			);
+			path = Sensors;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		67B58604E57F6419DA81A62F /* CamparNivUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 54864AC4E7EB7620A65E4B6F /* Build configuration list for PBXNativeTarget "CamparNivUITests" */;
+			buildPhases = (
+				1542E53D69823FD28C9E6F1A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC8BA7EBC5039B866C69C89A /* PBXTargetDependency */,
+			);
+			name = CamparNivUITests;
+			packageProductDependencies = (
+			);
+			productName = CamparNivUITests;
+			productReference = 98489DD5228DB9DA3F236286 /* CamparNivUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		788214DD5D0827E502416297 /* CamparNivTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 740802C13A4ED5D3EF1057B5 /* Build configuration list for PBXNativeTarget "CamparNivTests" */;
+			buildPhases = (
+				91600AB2220077E891F460D8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5949E365C9D888BB111DB51E /* PBXTargetDependency */,
+			);
+			name = CamparNivTests;
+			packageProductDependencies = (
+			);
+			productName = CamparNivTests;
+			productReference = 5F6B5F0CFAA0923DE655EA4A /* CamparNivTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A3BB02C9ECD7A203A41506D5 /* CamparNiv */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9AED05F1E0499961AB4D6AEC /* Build configuration list for PBXNativeTarget "CamparNiv" */;
+			buildPhases = (
+				7E808EEDD40524E57039075A /* Sources */,
+				7A85816159BD6EF4346CA3DF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CamparNiv;
+			packageProductDependencies = (
+			);
+			productName = CamparNiv;
+			productReference = 73C0DCCC8594778E1E4B2028 /* CamparNiv.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F6697E9AAF8697B9AC9F5513 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					67B58604E57F6419DA81A62F = {
+						DevelopmentTeam = 582QH9652J;
+						ProvisioningStyle = Automatic;
+						TestTargetID = A3BB02C9ECD7A203A41506D5;
+					};
+					788214DD5D0827E502416297 = {
+						DevelopmentTeam = 582QH9652J;
+						ProvisioningStyle = Automatic;
+					};
+					A3BB02C9ECD7A203A41506D5 = {
+						DevelopmentTeam = 582QH9652J;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5FFC6E2217A449A9DAB0A3B6 /* Build configuration list for PBXProject "CamparNiv" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				fr,
+			);
+			mainGroup = CF49316446BFB3CBD1B671D6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 964713D3758D007C837D0B2F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A3BB02C9ECD7A203A41506D5 /* CamparNiv */,
+				788214DD5D0827E502416297 /* CamparNivTests */,
+				67B58604E57F6419DA81A62F /* CamparNivUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7A85816159BD6EF4346CA3DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D213E2FAE00FA09005F404E3 /* Assets.xcassets in Resources */,
+				224A03C9160625C220692DCB /* Localizable.xcstrings in Resources */,
+				BA8D4AF58FE6E67235035CAB /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1542E53D69823FD28C9E6F1A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E808EEDD40524E57039075A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB1C7DAF1BE784D5A8A4A291 /* CalibrationView.swift in Sources */,
+				1ABF2874B62D6A6563608CAC /* CamparNivApp.swift in Sources */,
+				23595D7700C5AB96C93FBB5B /* CamperTopView.swift in Sources */,
+				DE4B21766D7967D6BA9F3B90 /* DimensionsView.swift in Sources */,
+				0B47AC1C770A928208994EBE /* LevelView.swift in Sources */,
+				81EF83E33202F9C16A7EEA8E /* LevelingCalculator.swift in Sources */,
+				EF4DC59E8FEBD3AA077B3695 /* MotionManager.swift in Sources */,
+				937F09DA41D7D4E6B4B7568A /* SettingsKeys.swift in Sources */,
+				F00F34A862242120FE2B9353 /* WheelHeights.swift in Sources */,
+				BAF481AE19D08AA377D89EFF /* WheelView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91600AB2220077E891F460D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5949E365C9D888BB111DB51E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A3BB02C9ECD7A203A41506D5 /* CamparNiv */;
+			targetProxy = 37A337A5D8B17C7708050CA7 /* PBXContainerItemProxy */;
+		};
+		EC8BA7EBC5039B866C69C89A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A3BB02C9ECD7A203A41506D5 /* CamparNiv */;
+			targetProxy = 0232D057A644036999EF17CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		366E7BAE79420500A0FA0120 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = CamparNiv/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv;
+				PRODUCT_NAME = CamparNiv;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58A0F22957DA3A84B067C50C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CamparNiv;
+			};
+			name = Release;
+		};
+		777EE2AF87DC9A5913889C19 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 582QH9652J;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9609C04AAA59F02DEEE8115B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CamparNiv;
+			};
+			name = Debug;
+		};
+		B989F2B4EACDC3746959309D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CamparNiv.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CamparNiv";
+			};
+			name = Release;
+		};
+		C2AEDE0DEB292B6F43422AA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = CamparNiv/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv;
+				PRODUCT_NAME = CamparNiv;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F3A854F050B5B2C477499AB5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.leprest.camparniv.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CamparNiv.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CamparNiv";
+			};
+			name = Debug;
+		};
+		FE1BA9838A7969E3CD5CCA88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 582QH9652J;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		54864AC4E7EB7620A65E4B6F /* Build configuration list for PBXNativeTarget "CamparNivUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9609C04AAA59F02DEEE8115B /* Debug */,
+				58A0F22957DA3A84B067C50C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5FFC6E2217A449A9DAB0A3B6 /* Build configuration list for PBXProject "CamparNiv" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				777EE2AF87DC9A5913889C19 /* Debug */,
+				FE1BA9838A7969E3CD5CCA88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		740802C13A4ED5D3EF1057B5 /* Build configuration list for PBXNativeTarget "CamparNivTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3A854F050B5B2C477499AB5 /* Debug */,
+				B989F2B4EACDC3746959309D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9AED05F1E0499961AB4D6AEC /* Build configuration list for PBXNativeTarget "CamparNiv" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2AEDE0DEB292B6F43422AA9 /* Debug */,
+				366E7BAE79420500A0FA0120 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F6697E9AAF8697B9AC9F5513 /* Project object */;
+}

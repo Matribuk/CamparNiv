@@ -1,0 +1,118 @@
+name: CamparNiv
+options:
+  bundleIdPrefix: fr.leprest
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 582QH9652J
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  CamparNiv:
+    type: application
+    platform: iOS
+    sources:
+      - path: CamparNiv
+        excludes:
+          - Resources/Info.plist
+    info:
+      path: CamparNiv/Resources/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: fr
+        CFBundleDisplayName: CamparNiv
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [fr, en]
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations~iphone:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.leprest.camparniv
+        PRODUCT_NAME: CamparNiv
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+
+  CamparNivTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CamparNivTests
+    dependencies:
+      - target: CamparNiv
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.leprest.camparniv.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/CamparNiv.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CamparNiv
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  CamparNivUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CamparNivUITests
+    dependencies:
+      - target: CamparNiv
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.leprest.camparniv.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CamparNiv
+
+schemes:
+  CamparNiv:
+    build:
+      targets:
+        CamparNiv: all
+        CamparNivTests: [test]
+        CamparNivUITests: [test]
+    run:
+      config: Debug
+      commandLineArguments:
+        "-demoMode 1 -demoPitch 1.8 -demoRoll -0.9": false
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - CamparNiv
+      targets:
+        - CamparNivTests
+        - CamparNivUITests
+    archive:
+      config: Release
+  CamparNivUnitTests:
+    build:
+      targets:
+        CamparNiv: all
+        CamparNivTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - CamparNiv
+      targets:
+        - CamparNivTests
