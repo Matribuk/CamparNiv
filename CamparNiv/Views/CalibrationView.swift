@@ -55,9 +55,9 @@ struct CalibrationView: View {
     @ViewBuilder
     private var calibrationInstruction: some View {
         if UIDevice.current.userInterfaceIdiom == .pad {
-            Text("Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.")
+            Text("À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente.")
         } else {
-            Text("Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.")
+            Text("À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente.")
         }
     }
 }
