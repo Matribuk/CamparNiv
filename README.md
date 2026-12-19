@@ -95,7 +95,7 @@ make site         # sert docs/ en local pour relecture
 
 ## Confidentialité
 
-CamparNiv ne collecte aucune donnée : pas de compte, pas de réseau, pas de traceur. Les réglages (dimensions du véhicule, calibration, acceptation de l'avertissement) restent sur l'appareil. La politique complète est publiée sur le site : [français](https://leprest.com/CamparNiv/privacy.html), [English](https://leprest.com/CamparNiv/en/privacy.html).
+CamparNiv ne collecte aucune donnée : pas de compte, pas de réseau, pas de traceur. Les réglages (dimensions du véhicule, calibration, acceptation de l'avertissement) restent sur l'appareil. La politique complète est publiée sur le site : [français](https://matribuk.github.io/CamparNiv/privacy.html), [English](https://matribuk.github.io/CamparNiv/en/privacy.html).
 
 ---
 
@@ -113,7 +113,7 @@ CamparNiv n'est pas un logiciel open source : le code, les textes et les visuels
 
 ## Liens
 
-- Site : [leprest.com/CamparNiv](https://leprest.com/CamparNiv/)
-- Confidentialité : [privacy.html](https://leprest.com/CamparNiv/privacy.html)
-- Mentions légales : [legal.html](https://leprest.com/CamparNiv/legal.html)
+- Site : [matribuk.github.io/CamparNiv](https://matribuk.github.io/CamparNiv/)
+- Confidentialité : [privacy.html](https://matribuk.github.io/CamparNiv/privacy.html)
+- Mentions légales : [legal.html](https://matribuk.github.io/CamparNiv/legal.html)
 <!-- Lien App Store : ajouté après publication -->
