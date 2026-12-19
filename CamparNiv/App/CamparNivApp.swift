@@ -10,9 +10,7 @@ struct CamparNivApp: App {
     init() {
         let configuration = LaunchConfiguration()
         let store = configuration.makeStore()
-        if configuration.isDemo && configuration.demoAcceptsDisclaimer {
-            DisclaimerState(defaults: store).accept()
-        }
+        configuration.prepareDemoStore(store)
         self.configuration = configuration
         self.store = store
         _motion = StateObject(wrappedValue: configuration.makeMotionManager(store: store))

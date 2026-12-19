@@ -4,7 +4,8 @@ import SwiftUI
 ///
 /// Mode démo (simulateur, tests d'interface, captures) :
 /// `-demoMode 1 -demoPitch 1.8 -demoRoll -0.9`.
-/// Options : `-demoColorScheme dark|light`, `-demoAcceptDisclaimer 1`.
+/// Options : `-demoColorScheme dark|light`, `-demoAcceptDisclaimer 1`,
+/// `-demoWheelbaseCm 380 -demoTrackCm 205` (dimensions préréglées).
 /// Aucun réglage visible pour l'utilisateur final.
 struct LaunchConfiguration {
     static let demoSuiteName = "fr.leprest.camparniv.demo"
@@ -14,6 +15,8 @@ struct LaunchConfiguration {
     let demoRoll: Double
     let demoColorScheme: ColorScheme?
     let demoAcceptsDisclaimer: Bool
+    let demoWheelbaseCm: Double?
+    let demoTrackCm: Double?
 
     /// Les valeurs sont lues directement dans la liste des arguments : le
     /// domaine d'arguments de UserDefaults prendrait `-0.9` pour une clé.
@@ -31,6 +34,8 @@ struct LaunchConfiguration {
         demoPitch = value("demoPitch").flatMap(Double.init) ?? 0
         demoRoll = value("demoRoll").flatMap(Double.init) ?? 0
         demoAcceptsDisclaimer = flag("demoAcceptDisclaimer")
+        demoWheelbaseCm = value("demoWheelbaseCm").flatMap(Double.init)
+        demoTrackCm = value("demoTrackCm").flatMap(Double.init)
         switch value("demoColorScheme") {
         case "dark": demoColorScheme = .dark
         case "light": demoColorScheme = .light
@@ -47,6 +52,20 @@ struct LaunchConfiguration {
         }
         demo.removePersistentDomain(forName: Self.demoSuiteName)
         return demo
+    }
+
+    /// Prépare le stockage de démonstration (avertissement, dimensions).
+    func prepareDemoStore(_ store: UserDefaults) {
+        guard isDemo else { return }
+        if demoAcceptsDisclaimer {
+            DisclaimerState(defaults: store).accept()
+        }
+        if let demoWheelbaseCm {
+            store.set(demoWheelbaseCm / 100, forKey: SettingsKeys.wheelbase)
+        }
+        if let demoTrackCm {
+            store.set(demoTrackCm / 100, forKey: SettingsKeys.track)
+        }
     }
 
     @MainActor
