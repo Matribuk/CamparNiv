@@ -20,6 +20,7 @@ setup: ## Installe les outils, génère le projet, active les hooks
 	@command -v xcodegen >/dev/null || brew install xcodegen
 	@command -v gitleaks >/dev/null || brew install gitleaks
 	xcodegen generate
+	bundle config set --local path vendor/bundle
 	bundle install
 	git config core.hooksPath .githooks
 
@@ -30,14 +31,11 @@ test: ## Tests unitaires et d'intégration (rapides)
 	$(XCB) -scheme CamparNivUnitTests -destination '$(DEST_IPHONE)' test
 
 uitest: ## Tests d'interface sur un iPhone puis un iPad
-	$(XCB) -scheme CamparNiv -destination '$(DEST_IPHONE)' -only-testing:CamparNivUITests test
-	$(XCB) -scheme CamparNiv -destination '$(DEST_IPAD)' -only-testing:CamparNivUITests test
+	$(XCB) -scheme CamparNiv -destination '$(DEST_IPHONE)' -only-testing:CamparNivUITests/CamparNivUITests test
+	$(XCB) -scheme CamparNiv -destination '$(DEST_IPAD)' -only-testing:CamparNivUITests/CamparNivUITests test
 
-screenshots: ## Captures d'écran (lane fastlane) puis copies README
+screenshots: ## Captures FR/EN sur trois appareils (lane fastlane), puis copies README et site
 	bundle exec fastlane screenshots
-	# LOT 5 : compléter scripts/copier-captures-readme.sh (copies vers screenshots/).
-	@if [ -x scripts/copier-captures-readme.sh ]; then scripts/copier-captures-readme.sh; \
-	else echo "Copies README : à compléter par le lot 5."; fi
 
 site: ## Sert docs/ sur http://localhost:8000
 	python3 -m http.server 8000 --directory docs

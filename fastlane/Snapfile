@@ -1,0 +1,24 @@
+# Captures de la fiche App Store (lane `screenshots`).
+# Tailles vérifiées sur la page Apple « Screenshot specifications » :
+#   iPhone 18 Pro Max : 1320 × 2868 (6,9 pouces, Dynamic Island grand écran)
+#   iPhone 18 Pro     : 1206 × 2622 (Dynamic Island écran moyen, exigé par Apple)
+#   iPad Pro 13-inch  : 2064 × 2752 (13 pouces)
+devices([
+  "iPhone 18 Pro Max",
+  "iPhone 18 Pro",
+  "iPad Pro 13-inch (M5)"
+])
+
+languages(["fr-FR", "en-US"])
+
+project("./CamparNiv.xcodeproj")
+scheme("CamparNiv")
+only_testing(["CamparNivUITests/ScreenshotTests"])
+
+output_directory("./fastlane/screenshots")
+clear_previous_screenshots(true)
+override_status_bar(true)   # 9:41, batterie pleine, réseau plein
+skip_open_summary(true)
+concurrent_simulators(false) # un simulateur à la fois : moins de disque et de mémoire
+stop_after_first_error(true)
+derived_data_path("./build/DerivedData-snapshot")

@@ -10,7 +10,17 @@ Application iOS et iPadOS qui indique la hauteur de cale à prévoir pour chaque
 
 ## Aperçu
 
-<!-- Aperçu : ajouté au lot 5 -->
+<p>
+  <a href="screenshots/iphone-1.png"><img src="screenshots/iphone-1.png" width="180" alt="Calage"></a>
+  <a href="screenshots/iphone-2.png"><img src="screenshots/iphone-2.png" width="180" alt="À l'horizontale"></a>
+  <a href="screenshots/iphone-3.png"><img src="screenshots/iphone-3.png" width="180" alt="Dimensions"></a>
+  <a href="screenshots/iphone-4.png"><img src="screenshots/iphone-4.png" width="180" alt="Calibration"></a>
+</p>
+
+<p>
+  <a href="screenshots/ipad-1.png"><img src="screenshots/ipad-1.png" width="370" alt="iPad"></a>
+  <a href="screenshots/ipad-2.png"><img src="screenshots/ipad-2.png" width="370" alt="iPad, mode sombre"></a>
+</p>
 
 ---
 
@@ -70,14 +80,14 @@ L'essai sur un véhicule réel reste une vérification manuelle.
 
 ## Compilation
 
-Prérequis : Xcode 26, Homebrew, Ruby avec Bundler.
+Prérequis : Xcode 26 ou plus récent (testé avec Xcode 27.1), Homebrew, Ruby avec Bundler.
 
 ```sh
 make setup        # génération XcodeGen, bundle install, hooks Git, gitleaks
 make build        # compilation pour le simulateur iPhone
 make test         # tests unitaires et d'intégration
 make uitest       # tests d'interface iPhone et iPad
-make screenshots  # captures FR et EN, iPhone et iPad, puis copies pour le README
+make screenshots  # captures FR et EN sur trois appareils, puis copies pour le README et le site
 make site         # sert docs/ en local pour relecture
 ```
 
