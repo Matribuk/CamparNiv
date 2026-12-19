@@ -1,0 +1,12 @@
+# Configuration gitleaks de CamparNiv : règles par défaut + exceptions minimales.
+title = "CamparNiv"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Gabarits versionnés"
+# Les fichiers *.example ne contiennent que des valeurs témoins.
+paths = ['''\.example$''']
+# Mots-témoins utilisés dans les gabarits (AuthKey.json.example).
+regexes = ['''REMPLACER_PAR_[A-Z_]+''', '''-----BEGIN PRIVATE KEY-----\\nREMPLACER''']

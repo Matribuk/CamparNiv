@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse tout message de commit qui mentionne un outil d'IA ou un co-auteur
+# automatique (règle du dépôt : aucune mention d'outil d'IA dans l'historique).
+
+MSG_FILE="$1"
+
+# Ignore les lignes de commentaire ajoutées par git.
+BODY=$(grep -v '^#' "$MSG_FILE")
+
+PATTERN='co-authored-by|generated with|claude|anthropic|openai|chatgpt|copilot|gpt-[0-9]|\bllm\b|ai-generated|🤖'
+
+if printf '%s\n' "$BODY" | grep -Eiq "$PATTERN"; then
+  echo "❌ Message de commit refusé : mention d'outil d'IA ou de co-auteur interdite."
+  printf '%s\n' "$BODY" | grep -Ein "$PATTERN" | sed 's/^/   /'
+  exit 1
+fi
+
+exit 0

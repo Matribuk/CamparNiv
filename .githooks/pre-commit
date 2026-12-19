@@ -1,0 +1,87 @@
+#!/bin/sh
+# Pre-commit : signature du projet, noms de fichiers interdits, scan de secrets.
+# Activé par `git config core.hooksPath .githooks` (fait par `make setup`).
+# Calqué sur le hook d'Arbore, avec une différence voulue : sans gitleaks,
+# le commit est refusé.
+
+PBXPROJ="CamparNiv.xcodeproj/project.pbxproj"
+
+ALLOWED_TEAMS="582QH9652J"
+ALLOWED_BUNDLES="fr.leprest.camparniv fr.leprest.camparniv.tests fr.leprest.camparniv.uitests"
+ALLOWED_SIGN_STYLES="Automatic"
+
+ERROR_COUNT=0
+
+extract_pbx_values() {
+  key="$1"
+  echo "$STAGED_PBX" | awk -F'= ' -v k="$key" '
+    $0 ~ "^[[:space:]]*"k"[[:space:]]*=" {
+      gsub(/[ \t;"]/, "", $2)
+      print $2
+    }
+  ' | sort -u
+}
+
+in_list() {
+  case " $2 " in
+    *" $1 "*) return 0 ;;
+    *)        return 1 ;;
+  esac
+}
+
+# ── 1. Signature ─────────────────────────────────────────────
+if git diff --cached --name-only | grep -qx "$PBXPROJ"; then
+  STAGED_PBX=$(git show :"$PBXPROJ" 2>/dev/null)
+
+  for value in $(extract_pbx_values DEVELOPMENT_TEAM); do
+    [ -z "$value" ] && continue
+    if ! in_list "$value" "$ALLOWED_TEAMS"; then
+      echo "❌ DEVELOPMENT_TEAM = $value non autorisé (attendu : $ALLOWED_TEAMS)."
+      ERROR_COUNT=$((ERROR_COUNT + 1))
+    fi
+  done
+
+  for value in $(extract_pbx_values PRODUCT_BUNDLE_IDENTIFIER); do
+    [ -z "$value" ] && continue
+    if ! in_list "$value" "$ALLOWED_BUNDLES"; then
+      echo "❌ PRODUCT_BUNDLE_IDENTIFIER = $value non autorisé (attendus : $ALLOWED_BUNDLES)."
+      ERROR_COUNT=$((ERROR_COUNT + 1))
+    fi
+  done
+
+  for value in $(extract_pbx_values CODE_SIGN_STYLE); do
+    [ -z "$value" ] && continue
+    if ! in_list "$value" "$ALLOWED_SIGN_STYLES"; then
+      echo "❌ CODE_SIGN_STYLE = $value non autorisé (attendu : $ALLOWED_SIGN_STYLES)."
+      ERROR_COUNT=$((ERROR_COUNT + 1))
+    fi
+  done
+
+  if [ $ERROR_COUNT -gt 0 ]; then
+    echo "   Corriger project.yml puis relancer xcodegen generate."
+    exit 1
+  fi
+fi
+
+# ── 2. Noms de fichiers interdits ────────────────────────────
+FORBIDDEN=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(AuthKey[^/]*\.json|[^/]*\.p8|\.env[^/]*)$' | grep -vE '\.example$')
+if [ -n "$FORBIDDEN" ]; then
+  echo "❌ Fichiers interdits dans l'index (secrets) :"
+  echo "$FORBIDDEN" | sed 's/^/   /'
+  echo "   Retirez-les : git rm --cached <fichier>"
+  exit 1
+fi
+
+# ── 3. Scan de secrets ───────────────────────────────────────
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "❌ gitleaks n'est pas installé : commit refusé."
+  echo "   Installer avec : brew install gitleaks (ou make setup)"
+  exit 1
+fi
+
+if ! gitleaks protect --staged --redact --no-banner; then
+  echo "❌ gitleaks a détecté un secret dans les modifications indexées."
+  exit 1
+fi
+
+exit 0

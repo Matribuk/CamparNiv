@@ -1,0 +1,58 @@
+# CamparNiv — .gitignore
+
+# Dossier de cadrage : jamais versionné (brief, code d'origine, rapport)
+_brief/
+
+# Fichiers propres aux agents
+CLAUDE.md
+.claude/
+AGENTS.md
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+timeline.xctimeline
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+
+# Swift Package Manager
+.build/
+
+# Ruby / Bundler
+vendor/bundle/
+.bundle/
+
+# Secrets — jamais dans git (dépôt public)
+*.p8
+.env
+.env.*
+fastlane/AuthKey*.json
+!fastlane/AuthKey.json.example
+fastlane/AuthKey*.p8
+fastlane/.env*
+
+# Fastlane — artefacts locaux
+fastlane/report.xml
+fastlane/test_output
+fastlane/builds
+fastlane/Preview.html
+fastlane/screenshots/screenshots.html
+
+# Coordonnées de review : seules les notes sont versionnées
+fastlane/metadata/review_information/*
+!fastlane/metadata/review_information/notes.txt
