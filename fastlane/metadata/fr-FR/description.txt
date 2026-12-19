@@ -1,0 +1,22 @@
+CamparNiv vous aide à caler votre camping-car. Pour chaque roue, l'application affiche la hauteur de cale à prévoir, en centimètres.
+
+Comment s'en servir
+• Posez l'iPhone ou l'iPad à plat dans le véhicule, le haut de l'appareil tourné vers l'avant du véhicule.
+• Saisissez l'empattement et la voie de votre véhicule, en centimètres.
+• Si besoin, calibrez l'appareil à sa position habituelle : les inclinaisons affichées reviennent à zéro.
+• Calez chaque roue selon la hauteur affichée. Un bandeau signale lorsque le véhicule est de niveau.
+
+Fonctionnalités
+• Hauteur de cale pour les quatre roues, à partir de l'inclinaison mesurée.
+• Calibration pour tenir compte de la position de l'appareil.
+• Dimensions du véhicule enregistrées sur l'appareil.
+• Fonctionne sur iPhone et iPad, en français et en anglais.
+
+Vie privée
+Aucune donnée collectée. Pas de compte, pas de publicité, pas d'achat intégré, et aucune connexion à Internet. Vos réglages restent sur votre appareil.
+
+Avertissement
+Les valeurs affichées sont indicatives. Elles ne remplacent ni un niveau ni vos propres vérifications. Vous restez responsable du calage et de l'immobilisation de votre véhicule : frein de stationnement serré, cales adaptées au poids, sol stable.
+
+Crédits
+Co-auteurs : Jean-Louis Poncet et Antonin Leprest. Édité par LEPREST.
