@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0B47AC1C770A928208994EBE /* LevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 308FCCB588B35027C9ADCA89 /* LevelView.swift */; };
+		11311CE29B52FE2B86F9D24C /* MotionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6536121B85C082FD5E89FB70 /* MotionManagerTests.swift */; };
 		199DFA0AD07C7655B52115A5 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FD54ACB4F4C21D8CA3F430 /* RootView.swift */; };
 		1ABF2874B62D6A6563608CAC /* CamparNivApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */; };
 		224A03C9160625C220692DCB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3F498922A40A0984A8D4D157 /* Localizable.xcstrings */; };
@@ -23,8 +24,12 @@
 		CB1C7DAF1BE784D5A8A4A291 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AAB715479F996EBD201584 /* CalibrationView.swift */; };
 		D213E2FAE00FA09005F404E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6EA9722CFB5D4479C3691C41 /* Assets.xcassets */; };
 		DE4B21766D7967D6BA9F3B90 /* DimensionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BBA8C18FEBEA703ED12565 /* DimensionsView.swift */; };
+		E327A33A22966CCE56CD68EC /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEE035023DEE26C81AEB68E /* LocalizationTests.swift */; };
+		E8FA6DF7A2BDCD17793C99EF /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A906A9807653D300C0C6675 /* SettingsTests.swift */; };
+		EB1BA86FB690F4603774764D /* DimensionsValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877FED582C18E5730FB80C65 /* DimensionsValidatorTests.swift */; };
 		EF4DC59E8FEBD3AA077B3695 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A9BF33847A39E33DFF27BA /* MotionManager.swift */; };
 		F00F34A862242120FE2B9353 /* WheelHeights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */; };
+		F20E63A3ED93A5E01FA2AB75 /* LevelingCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8EF0B0FD2DF6452892991C /* LevelingCalculatorTests.swift */; };
 		FD2C94D4FA56979FC2D95BFF /* MotionProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F57722C1032829781F4498 /* MotionProviding.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,25 +56,29 @@
 		2A82BB9F249EF4FBC236DA1D /* SettingsKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsKeys.swift; sourceTree = "<group>"; };
 		308FCCB588B35027C9ADCA89 /* LevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelView.swift; sourceTree = "<group>"; };
 		38FD54ACB4F4C21D8CA3F430 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		3A906A9807653D300C0C6675 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
 		3F498922A40A0984A8D4D157 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		42A9BF33847A39E33DFF27BA /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionManager.swift; sourceTree = "<group>"; };
 		5511DA3A10CB32BD38E63F94 /* CamparNivApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamparNivApp.swift; sourceTree = "<group>"; };
 		55A3994E83A0E31BD06C2671 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
 		5F6B5F0CFAA0923DE655EA4A /* CamparNivTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6536121B85C082FD5E89FB70 /* MotionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionManagerTests.swift; sourceTree = "<group>"; };
+		6C8EF0B0FD2DF6452892991C /* LevelingCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelingCalculatorTests.swift; sourceTree = "<group>"; };
 		6EA9722CFB5D4479C3691C41 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		73C0DCCC8594778E1E4B2028 /* CamparNiv.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CamparNiv.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		79F57722C1032829781F4498 /* MotionProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionProviding.swift; sourceTree = "<group>"; };
+		877FED582C18E5730FB80C65 /* DimensionsValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimensionsValidatorTests.swift; sourceTree = "<group>"; };
 		878406B8DF95C4ECB2C08AF0 /* WheelHeights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelHeights.swift; sourceTree = "<group>"; };
 		94D1CAF2F1621C0C555DC600 /* DisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisclaimerView.swift; sourceTree = "<group>"; };
 		97B15E028BB0854EEAC1FD58 /* CamperTopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamperTopView.swift; sourceTree = "<group>"; };
 		98489DD5228DB9DA3F236286 /* CamparNivUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CamparNivUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98EAFBECDB460E43CF4064D7 /* LevelingCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelingCalculator.swift; sourceTree = "<group>"; };
 		A8B5A3CD90F6901AF77E5BBB /* DimensionsValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimensionsValidator.swift; sourceTree = "<group>"; };
-		AC870BF0928928EEE84327D4 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
 		DDA6B105F5BD53BADDBF1D8B /* LaunchConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchConfiguration.swift; sourceTree = "<group>"; };
 		F4358FAB3179B181E0653190 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
 		F75AD6861FB4EBFD78B930A6 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		F9E542EAF4BA3B6CFF27484F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FAEE035023DEE26C81AEB68E /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -159,7 +168,11 @@
 		C9C11A7781C35474F026BACA /* CamparNivTests */ = {
 			isa = PBXGroup;
 			children = (
-				AC870BF0928928EEE84327D4 /* .gitkeep */,
+				877FED582C18E5730FB80C65 /* DimensionsValidatorTests.swift */,
+				6C8EF0B0FD2DF6452892991C /* LevelingCalculatorTests.swift */,
+				FAEE035023DEE26C81AEB68E /* LocalizationTests.swift */,
+				6536121B85C082FD5E89FB70 /* MotionManagerTests.swift */,
+				3A906A9807653D300C0C6675 /* SettingsTests.swift */,
 			);
 			path = CamparNivTests;
 			sourceTree = "<group>";
@@ -333,6 +346,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EB1BA86FB690F4603774764D /* DimensionsValidatorTests.swift in Sources */,
+				F20E63A3ED93A5E01FA2AB75 /* LevelingCalculatorTests.swift in Sources */,
+				E327A33A22966CCE56CD68EC /* LocalizationTests.swift in Sources */,
+				11311CE29B52FE2B86F9D24C /* MotionManagerTests.swift in Sources */,
+				E8FA6DF7A2BDCD17793C99EF /* SettingsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
