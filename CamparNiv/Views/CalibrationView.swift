@@ -5,42 +5,59 @@ struct CalibrationView: View {
     @ObservedObject var motion: MotionManager
 
     var body: some View {
-        VStack(spacing: 28) {
-            Image(systemName: "scope")
-                .font(.system(size: 70))
-                .foregroundStyle(.blue)
+        ScrollView {
+            VStack(spacing: 28) {
+                Image(systemName: "scope")
+                    .font(.system(size: 70))
+                    .foregroundStyle(.blue)
+                    .accessibilityHidden(true)
 
-            Text("CALIBRATION")
-                .font(.largeTitle.bold())
+                Text("CALIBRATION")
+                    .font(.largeTitle.bold())
+                    .multilineTextAlignment(.center)
 
-            Text("Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
+                calibrationInstruction
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal)
+
+                VStack(spacing: 8) {
+                    Text("Avant ↔️ arrière : \(motion.pitch, specifier: "%.2f")°")
+                        .accessibilityIdentifier("calibrationPitchLabel")
+                    Text("Gauche ↔️ droite : \(motion.roll, specifier: "%.2f")°")
+                        .accessibilityIdentifier("calibrationRollLabel")
+                }
+                .font(.headline.monospacedDigit())
+
+                Button {
+                    motion.calibrate()
+                } label: {
+                    Text("CALIBRER")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                }
                 .padding(.horizontal)
-
-            VStack(spacing: 8) {
-                Text(String(format: "Avant ↔️ arrière : %.2f°", motion.pitch))
-                Text(String(format: "Gauche ↔️ droite : %.2f°", motion.roll))
+                .accessibilityIdentifier("calibrateButton")
             }
-            .font(.headline.monospacedDigit())
-
-            Button {
-                motion.calibrate()
-            } label: {
-                Text("CALIBRER")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-            }
-            .padding(.horizontal)
-
-            Spacer()
+            .padding(.top, 30)
+            .padding(.bottom, 16)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
         }
-        .padding(.top, 30)
         .navigationTitle("Calibration")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private var calibrationInstruction: some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            Text("Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.")
+        } else {
+            Text("Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.")
+        }
     }
 }

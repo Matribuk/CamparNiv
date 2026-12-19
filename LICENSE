@@ -1,0 +1,180 @@
+SPDX-License-Identifier: LicenseRef-CamparNiv-Proprietary
+
+CamparNiv — Proprietary License — All Rights Reserved / Tous droits réservés
+Version 1.0 — 2026-12-19
+
+Copyright (c) 2026 Antonin Leprest and Jean-Louis Poncet, co-authors. All rights
+reserved. Tous droits réservés.
+
+================================================================================
+ENGLISH
+================================================================================
+
+This software, its source code, assets, illustrations, documentation, and all
+related materials (collectively, the "Software") are the exclusive property of
+their co-authors, Antonin Leprest and Jean-Louis Poncet. The Software is a work
+of joint authorship (in the sense of an "œuvre de collaboration" under French
+law) co-owned by those co-authors; any grant of rights in the Software requires
+the agreement of both co-authors.
+
+The Software is published and distributed on the App Store by LEPREST
+(Antonin Leprest, sole trader, "entrepreneur individuel").
+
+NO LICENSE IS GRANTED to use, copy, modify, merge, publish, distribute,
+sublicense, run, deploy, or sell any part of the Software, in whole or in part,
+in any form or by any means, without the prior, explicit, written permission of
+the co-authors.
+
+In particular, the following are STRICTLY FORBIDDEN without prior written
+authorization:
+
+  1. Any commercial use, including but not limited to selling, licensing,
+     monetizing, advertising, generating revenue, or deriving any direct or
+     indirect financial benefit from the Software.
+
+  2. Any non-commercial use, including but not limited to running, executing,
+     deploying, hosting, or otherwise making the Software available to any
+     third party, even free of charge.
+
+  3. Any redistribution of the Software, whether modified or unmodified, in
+     source or binary form, on any platform or medium.
+
+  4. Any use of the Software, or any portion thereof, to create derivative
+     works of any kind.
+
+The source code repository is made publicly visible solely for consultation.
+Public availability on GitHub.com permits viewing through GitHub's interface in
+accordance with GitHub's Terms of Service. No further rights of use, execution,
+redistribution, or modification are granted. Visibility does not imply any
+grant of rights.
+
+The illustration of the vehicle included in the Software is a generated visual,
+integrated into the project, and is covered by the same reservation of rights.
+
+NO PATENT LICENSE, express or implied, is granted under this License. No
+trademark is claimed under this License; the name "CamparNiv" and any associated
+branding are reserved for the co-authors' own use within the context of this
+project.
+
+MORAL RIGHTS. The authors retain, in accordance with French law, their moral
+rights ("droit moral") in the Software, which are perpetual, inalienable, and
+imprescriptible, including the right of attribution (paternity) and the right to
+the integrity of the work.
+
+THIRD-PARTY COMPONENTS. The Software may include or depend upon third-party
+software, libraries, frameworks, fonts, or other materials owned by their
+respective right holders and made available under their own license terms. This
+License governs only the original work of the co-authors; it neither grants any
+right in, nor alters the terms applicable to, such third-party components, which
+remain subject to their respective licenses.
+
+Any unauthorized use immediately terminates any limited rights granted herein
+and constitutes copyright infringement under applicable law. No failure or
+delay in enforcing any right under this License constitutes a waiver of that
+right. If any provision of this License is held unenforceable, the remaining
+provisions shall continue in full force and effect.
+
+This License is governed by the laws of the French Republic. Any dispute
+arising out of or in connection with this License shall be submitted to the
+exclusive jurisdiction of the competent courts of Paris, France.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For licensing inquiries, please contact: contact@leprest.com
+
+================================================================================
+FRANÇAIS
+================================================================================
+
+Ce logiciel, son code source, ses ressources, ses illustrations, sa documentation
+et tous les éléments associés (collectivement, le « Logiciel ») sont la propriété
+exclusive de ses co-auteurs, Antonin Leprest et Jean-Louis Poncet. Le Logiciel
+est une œuvre de collaboration dont ces co-auteurs sont copropriétaires ; toute
+concession de droits sur le Logiciel requiert l'accord des deux co-auteurs.
+
+Le Logiciel est édité et distribué sur l'App Store par LEPREST (Antonin Leprest,
+entrepreneur individuel).
+
+AUCUNE LICENCE N'EST ACCORDÉE pour utiliser, copier, modifier, fusionner,
+publier, distribuer, sous-licencier, exécuter, déployer ou vendre tout ou
+partie du Logiciel, sous quelque forme ou par quelque moyen que ce soit, sans
+l'autorisation préalable, explicite et écrite des co-auteurs.
+
+En particulier, sont STRICTEMENT INTERDITS sans autorisation écrite préalable :
+
+  1. Toute utilisation commerciale, y compris mais sans s'y limiter la vente,
+     la concession de licence, la monétisation, la publicité, la génération de
+     revenus ou tout bénéfice financier direct ou indirect tiré du Logiciel.
+
+  2. Toute utilisation non commerciale, y compris mais sans s'y limiter le
+     fait d'exécuter, de déployer, d'héberger ou de mettre le Logiciel à
+     disposition d'un tiers, même à titre gratuit.
+
+  3. Toute redistribution du Logiciel, modifiée ou non, sous forme de code
+     source ou binaire, sur tout support ou plateforme.
+
+  4. Toute utilisation du Logiciel, ou de toute partie de celui-ci, pour créer
+     une œuvre dérivée, de quelque nature que ce soit.
+
+Le dépôt de code source est rendu publiquement visible uniquement à des fins de
+consultation. La disponibilité publique sur GitHub.com permet la consultation
+via l'interface de GitHub conformément aux Conditions d'utilisation de GitHub.
+Aucun autre droit d'utilisation, d'exécution, de redistribution ou de
+modification n'est accordé. La visibilité n'implique aucune concession de droits.
+
+L'illustration du véhicule incluse dans le Logiciel est un visuel généré, intégré
+au projet, et couverte par la même réserve de droits.
+
+AUCUNE LICENCE DE BREVET, expresse ou implicite, n'est accordée par la présente
+Licence. Aucune marque n'est revendiquée au titre de la présente Licence ; le nom
+« CamparNiv » et toute identité visuelle associée sont réservés à l'usage des
+co-auteurs dans le cadre de ce projet.
+
+DROIT MORAL. Les auteurs conservent, conformément au droit français, leurs
+droits moraux sur le Logiciel, lesquels sont perpétuels, inaliénables et
+imprescriptibles, y compris le droit à la paternité et le droit au respect de
+l'intégrité de l'œuvre.
+
+COMPOSANTS TIERS. Le Logiciel peut inclure ou dépendre de logiciels,
+bibliothèques, frameworks, polices ou autres éléments appartenant à leurs
+titulaires respectifs et mis à disposition selon leurs propres conditions de
+licence. La présente Licence ne régit que l'œuvre originale des co-auteurs ; elle
+n'accorde aucun droit sur ces composants tiers et n'en modifie pas les
+conditions, lesquels demeurent soumis à leurs licences respectives.
+
+Toute utilisation non autorisée met immédiatement fin aux droits limités
+éventuellement accordés et constitue une contrefaçon au titre du droit
+applicable. Aucune absence ou retard dans l'exercice d'un droit au titre de la
+présente Licence ne saurait constituer une renonciation à ce droit. Si une
+disposition de la présente Licence est jugée inopposable, les autres
+dispositions resteront pleinement applicables.
+
+La présente Licence est régie par le droit français. Tout litige relatif à la
+présente Licence relève de la compétence exclusive des tribunaux de Paris,
+France.
+
+LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE
+OU IMPLICITE, Y COMPRIS MAIS SANS S'Y LIMITER LES GARANTIES DE QUALITÉ
+MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER ET DE NON-CONTREFAÇON. EN
+AUCUN CAS LES AUTEURS OU LES TITULAIRES DES DROITS NE POURRONT ÊTRE TENUS
+RESPONSABLES DE TOUTE RÉCLAMATION, DOMMAGE OU AUTRE RESPONSABILITÉ, QUE CE
+SOIT DANS LE CADRE D'UN CONTRAT, D'UN DÉLIT OU AUTREMENT, RÉSULTANT DE OU EN
+LIEN AVEC LE LOGICIEL OU SON UTILISATION.
+
+Pour toute demande de licence, veuillez contacter : contact@leprest.com
+
+================================================================================
+PRIMAUTÉ LINGUISTIQUE / GOVERNING LANGUAGE
+================================================================================
+
+En cas de divergence d'interprétation entre les versions française et anglaise
+de la présente Licence, la version française fait foi.
+
+In the event of any discrepancy of interpretation between the French and
+English versions of this License, the French version shall prevail.

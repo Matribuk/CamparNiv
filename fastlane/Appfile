@@ -1,0 +1,2 @@
+app_identifier "fr.leprest.camparniv" # Identifiant de l'app (project.yml)
+team_id "582QH9652J"                  # Équipe Apple Developer, imposée par .githooks/pre-commit

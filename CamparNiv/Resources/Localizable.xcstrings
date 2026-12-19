@@ -1,6 +1,975 @@
 {
-  "sourceLanguage" : "fr",
-  "strings" : {
+  "sourceLanguage": "fr",
+  "strings": {
+    "%.1f": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.1f"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.1f"
+          }
+        }
+      }
+    },
+    "%.2f m": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.2f m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.2f m"
+          }
+        }
+      }
+    },
+    "AR D": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR D"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RR"
+          }
+        }
+      }
+    },
+    "AR G": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AR G"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RL"
+          }
+        }
+      }
+    },
+    "AV D": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AV D"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FR"
+          }
+        }
+      }
+    },
+    "AV G": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AV G"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FL"
+          }
+        }
+      }
+    },
+    "Arrière droite : %.1f centimètres": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière droite : %.1f centimètres"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear right: %.1f centimetres"
+          }
+        }
+      }
+    },
+    "Arrière droite : indisponible": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière droite : indisponible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear right: unavailable"
+          }
+        }
+      }
+    },
+    "Arrière gauche : %.1f centimètres": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière gauche : %.1f centimètres"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear left: %.1f centimetres"
+          }
+        }
+      }
+    },
+    "Arrière gauche : indisponible": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière gauche : indisponible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear left: unavailable"
+          }
+        }
+      }
+    },
+    "Avant de commencer": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de commencer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you start"
+          }
+        }
+      }
+    },
+    "Avant droite : %.1f centimètres": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant droite : %.1f centimètres"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front right: %.1f centimetres"
+          }
+        }
+      }
+    },
+    "Avant droite : indisponible": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant droite : indisponible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front right: unavailable"
+          }
+        }
+      }
+    },
+    "Avant gauche : %.1f centimètres": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant gauche : %.1f centimètres"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front left: %.1f centimetres"
+          }
+        }
+      }
+    },
+    "Avant gauche : indisponible": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant gauche : indisponible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front left: unavailable"
+          }
+        }
+      }
+    },
+    "Avant ↔️ arrière : %.2f°": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant ↔️ arrière : %.2f°"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front ↔️ rear: %.2f°"
+          }
+        }
+      }
+    },
+    "CALIBRATION": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALIBRATION"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALIBRATION"
+          }
+        }
+      }
+    },
+    "CALIBRER": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALIBRER"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALIBRATE"
+          }
+        }
+      }
+    },
+    "Calibration": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibration"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibration"
+          }
+        }
+      }
+    },
+    "Calibration du gyroscope": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibration du gyroscope"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyroscope calibration"
+          }
+        }
+      }
+    },
+    "CamparNiv estime la hauteur de cales à partir des capteurs de l’appareil et des dimensions que vous saisissez. Ces valeurs sont indicatives : elles dépendent de la position de l’appareil, de son étalonnage et de la précision des capteurs. Elles ne remplacent ni un niveau, ni votre propre vérification.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CamparNiv estime la hauteur de cales à partir des capteurs de l’appareil et des dimensions que vous saisissez. Ces valeurs sont indicatives : elles dépendent de la position de l’appareil, de son étalonnage et de la précision des capteurs. Elles ne remplacent ni un niveau, ni votre propre vérification."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CamparNiv estimates levelling block heights from your device’s sensors and the dimensions you enter. These values are indicative only: they depend on how the device is placed, on its calibration and on sensor accuracy. They do not replace a spirit level or your own checks."
+          }
+        }
+      }
+    },
+    "Camping-car vu de dessus": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camping-car vu de dessus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorhome seen from above"
+          }
+        }
+      }
+    },
+    "Capteur de mouvement indisponible sur cet appareil : les hauteurs de cales ne peuvent pas être calculées.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capteur de mouvement indisponible sur cet appareil : les hauteurs de cales ne peuvent pas être calculées."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motion sensor unavailable on this device: block heights cannot be calculated."
+          }
+        }
+      }
+    },
+    "Contact": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact"
+          }
+        }
+      }
+    },
+    "Dans les limites autorisées par la loi, l’éditeur de CamparNiv (Antonin Leprest EI, LEPREST) ne saurait être tenu responsable des dommages résultant de l’utilisation de ces valeurs. Rien ici n’exclut une responsabilité que la loi interdit d’écarter, notamment en cas de dommage corporel.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les limites autorisées par la loi, l’éditeur de CamparNiv (Antonin Leprest EI, LEPREST) ne saurait être tenu responsable des dommages résultant de l’utilisation de ces valeurs. Rien ici n’exclut une responsabilité que la loi interdit d’écarter, notamment en cas de dommage corporel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To the extent permitted by law, the publisher of CamparNiv (Antonin Leprest EI, LEPREST) shall not be liable for damage resulting from the use of these values. Nothing here excludes liability that cannot be excluded by law, in particular for personal injury."
+          }
+        }
+      }
+    },
+    "Dimensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions"
+          }
+        }
+      }
+    },
+    "Dimensions du camping-car": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions du camping-car"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorhome dimensions"
+          }
+        }
+      }
+    },
+    "Dimensions du véhicule": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions du véhicule"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vehicle dimensions"
+          }
+        }
+      }
+    },
+    "Dimensions enregistrées.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions enregistrées."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions saved."
+          }
+        }
+      }
+    },
+    "Empattement": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empattement"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelbase"
+          }
+        }
+      }
+    },
+    "Empattement : %.2f m    •    Voie : %.2f m": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empattement : %.2f m    •    Voie : %.2f m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelbase: %.2f m    •    Track: %.2f m"
+          }
+        }
+      }
+    },
+    "Enregistrer les dimensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les dimensions"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save dimensions"
+          }
+        }
+      }
+    },
+    "Entrez deux valeurs positives en centimètres.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez deux valeurs positives en centimètres."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter two positive values in centimetres."
+          }
+        }
+      }
+    },
+    "Gauche ↔️ droite : %.2f°": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gauche ↔️ droite : %.2f°"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left ↔️ right: %.2f°"
+          }
+        }
+      }
+    },
+    "Haut de l’iPad vers l’avant du véhicule": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haut de l’iPad vers l’avant du véhicule"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top of the iPad towards the front of the vehicle"
+          }
+        }
+      }
+    },
+    "Haut de l’iPhone vers l’avant du véhicule": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haut de l’iPhone vers l’avant du véhicule"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top of the iPhone towards the front of the vehicle"
+          }
+        }
+      }
+    },
+    "Jean-Louis Poncet et Antonin Leprest": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jean-Louis Poncet et Antonin Leprest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jean-Louis Poncet and Antonin Leprest"
+          }
+        }
+      }
+    },
+    "J’ai compris": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’ai compris"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I understand"
+          }
+        }
+      }
+    },
+    "La voie doit être comprise entre 100 et 300 cm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voie doit être comprise entre 100 et 300 cm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The track must be between 100 and 300 cm."
+          }
+        }
+      }
+    },
+    "L’empattement doit être compris entre 150 et 800 cm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’empattement doit être compris entre 150 et 800 cm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wheelbase must be between 150 and 800 cm."
+          }
+        }
+      }
+    },
+    "Mentions légales": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentions légales"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal notice"
+          }
+        }
+      }
+    },
+    "Politique de confidentialité": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place the iPad in its usual position in the motorhome, then calibrate that position as the reference."
+          }
+        }
+      }
+    },
+    "Posez l’iPad à plat en portrait, haut de l’iPad vers l’avant du véhicule.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez l’iPad à plat en portrait, haut de l’iPad vers l’avant du véhicule."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place the iPad flat in portrait, with the top of the iPad towards the front of the vehicle."
+          }
+        }
+      }
+    },
+    "Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place the iPhone in its usual position in the motorhome, then calibrate that position as the reference."
+          }
+        }
+      }
+    },
+    "Relire l’avertissement": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relire l’avertissement"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the warning again"
+          }
+        }
+      }
+    },
+    "Site et assistance": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site et assistance"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website and support"
+          }
+        }
+      }
+    },
+    "Valeurs actuelles": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs actuelles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current values"
+          }
+        }
+      }
+    },
+    "Valeurs indicatives. Vérifiez toujours le calage avant de descendre du véhicule.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs indicatives. Vérifiez toujours le calage avant de descendre du véhicule."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicative values. Always check the blocks before leaving the vehicle."
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Voie": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track"
+          }
+        }
+      }
+    },
+    "Vous restez seul responsable du calage et de l’immobilisation du véhicule : frein de stationnement serré, cales adaptées au poids, sol stable, personne à proximité des roues pendant la manœuvre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous restez seul responsable du calage et de l’immobilisation du véhicule : frein de stationnement serré, cales adaptées au poids, sol stable, personne à proximité des roues pendant la manœuvre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You remain solely responsible for levelling and securing the vehicle: parking brake applied, blocks rated for the vehicle’s weight, stable ground, nobody near the wheels while manoeuvring."
+          }
+        }
+      }
+    },
+    "cm": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        }
+      }
+    },
+    "À propos": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "Édité par LEPREST": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Édité par LEPREST"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Published by LEPREST"
+          }
+        }
+      }
+    },
+    "🟠 AJUSTER LES CALES": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🟠 AJUSTER LES CALES"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🟠 ADJUST THE BLOCKS"
+          }
+        }
+      }
+    },
+    "🟢 HORIZONTAL": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🟢 HORIZONTAL"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🟢 LEVEL"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

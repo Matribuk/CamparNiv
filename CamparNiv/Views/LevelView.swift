@@ -6,6 +6,7 @@ struct LevelView: View {
 
     @AppStorage(SettingsKeys.wheelbase) private var empattement = DefaultDimensions.wheelbase
     @AppStorage(SettingsKeys.track) private var voie = DefaultDimensions.track
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var calage: WheelHeights {
         LevelingCalculator.heights(
@@ -20,6 +21,8 @@ struct LevelView: View {
         LevelingCalculator.isHorizontal(pitch: motion.pitch, roll: motion.roll)
     }
 
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
     /// Hauteur d'une roue, ou `nil` si le capteur est indisponible.
     private func wheelHeight(_ keyPath: KeyPath<WheelHeights, Double>) -> Double? {
         motion.isAvailable ? calage[keyPath: keyPath] : nil
@@ -27,119 +30,226 @@ struct LevelView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-
-                    if motion.isAvailable {
-                        // Inclinaisons
-                        VStack(spacing: 6) {
-                            Text(String(
-                                format: "Avant ↔️ arrière : %.2f°",
-                                motion.pitch
-                            ))
-
-                            Text(String(
-                                format: "Gauche ↔️ droite : %.2f°",
-                                motion.roll
-                            ))
-                        }
-                        .font(.headline.monospacedDigit())
-
-                        // État
-                        Text(horizontal
-                             ? "🟢 HORIZONTAL"
-                             : "🟠 AJUSTER LES CALES")
-                        .font(.title2.bold())
-                        .padding(.vertical, 10)
+            GeometryReader { proxy in
+                // Le repère des capteurs reste lié à l'appareil : sur iPad en
+                // paysage, le schéma (avant du véhicule en haut) serait faux.
+                let ipadLandscape = isPad && proxy.size.width > proxy.size.height
+                ScrollView {
+                    content(ipadLandscape: ipadLandscape)
+                        .padding(.horizontal)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: horizontalSizeClass == .regular ? 980 : 640)
                         .frame(maxWidth: .infinity)
-                        .background(
-                            horizontal
-                            ? Color.green.opacity(0.15)
-                            : Color.orange.opacity(0.15)
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 15))
-                    } else {
-                        // Capteur indisponible : un message plutôt que des zéros trompeurs.
-                        Label(
-                            "Capteur de mouvement indisponible sur cet appareil : les hauteurs de cales ne peuvent pas être calculées.",
-                            systemImage: "exclamationmark.triangle"
-                        )
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 10)
-                        .frame(maxWidth: .infinity)
-                        .background(Color.orange.opacity(0.15))
-                        .clipShape(RoundedRectangle(cornerRadius: 15))
-                    }
-
-                    // Photo et quatre roues
-                    ZStack {
-                        CamperTopView()
-
-                        VStack {
-                            HStack(spacing: 14) {
-                                WheelView(name: "AV G", height: wheelHeight(\.frontLeft))
-
-                                Spacer()
-                                    .frame(width: 150)
-
-                                WheelView(name: "AV D", height: wheelHeight(\.frontRight))
-                            }
-
-                            Spacer(minLength: 80)
-
-                            HStack(spacing: 14) {
-                                WheelView(name: "AR G", height: wheelHeight(\.rearLeft))
-
-                                Spacer()
-                                    .frame(width: 150)
-
-                                WheelView(name: "AR D", height: wheelHeight(\.rearRight))
-                            }
-                        }
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 8)
-                    }
-                    .frame(height: 340)
-                    .frame(maxWidth: .infinity)
-                    .background(Color.gray.opacity(0.10))
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-
-                    // Réglages en bas
-                    NavigationLink {
-                        DimensionsView()
-                    } label: {
-                        Label("Dimensions du véhicule", systemImage: "ruler")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                    }
-                    .buttonStyle(.bordered)
-
-                    // Valeurs personnalisées
-                    Text(String(
-                        format: "Empattement : %.2f m    •    Voie : %.2f m",
-                        empattement,
-                        voie
-                    ))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-
-                    // Calibration du gyroscope
-                    NavigationLink {
-                        CalibrationView(motion: motion)
-                    } label: {
-                        Label("Calibration du gyroscope", systemImage: "scope")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                    }
-                    .buttonStyle(.bordered)
                 }
-                .padding(.horizontal)
-                .padding(.vertical, 12)
             }
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Image(systemName: "info.circle")
+                    }
+                    .accessibilityLabel("À propos")
+                    .accessibilityIdentifier("aboutButton")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(ipadLandscape: Bool) -> some View {
+        if horizontalSizeClass == .regular {
+            HStack(alignment: .top, spacing: 24) {
+                VStack(spacing: 12) {
+                    if ipadLandscape { landscapeNotice } else { scheme }
+                    placementHint
+                    reminder
+                }
+                .frame(maxWidth: .infinity)
+
+                VStack(spacing: 16) {
+                    statusSection
+                    settingsSection
+                }
+                .frame(maxWidth: .infinity)
+            }
+        } else {
+            VStack(spacing: 16) {
+                statusSection
+                if ipadLandscape { landscapeNotice } else { scheme }
+                placementHint
+                reminder
+                settingsSection
+            }
+        }
+    }
+
+    // MARK: Inclinaisons et état
+
+    @ViewBuilder
+    private var statusSection: some View {
+        if motion.isAvailable {
+            // Inclinaisons
+            VStack(spacing: 6) {
+                Text("Avant ↔️ arrière : \(motion.pitch, specifier: "%.2f")°")
+                    .accessibilityIdentifier("pitchLabel")
+
+                Text("Gauche ↔️ droite : \(motion.roll, specifier: "%.2f")°")
+                    .accessibilityIdentifier("rollLabel")
+            }
+            .font(.headline.monospacedDigit())
+
+            // État
+            Group {
+                if horizontal {
+                    Text("🟢 HORIZONTAL")
+                } else {
+                    Text("🟠 AJUSTER LES CALES")
+                }
+            }
+            .font(.title2.bold())
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(
+                horizontal
+                ? Color.green.opacity(0.15)
+                : Color.orange.opacity(0.15)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .accessibilityIdentifier("statusBanner")
+        } else {
+            // Capteur indisponible : un message plutôt que des zéros trompeurs.
+            Label(
+                "Capteur de mouvement indisponible sur cet appareil : les hauteurs de cales ne peuvent pas être calculées.",
+                systemImage: "exclamationmark.triangle"
+            )
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(Color.orange.opacity(0.15))
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .accessibilityIdentifier("statusBanner")
+        }
+    }
+
+    // MARK: Schéma véhicule et roues
+
+    /// Dimensionné en proportion de la largeur disponible, ratio conservé.
+    private var scheme: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let wheelWidth = width * 0.17
+            let inset = width * 0.025
+            ZStack {
+                CamperTopView()
+                    .frame(maxWidth: width * 0.5, maxHeight: proxy.size.height * 0.85)
+
+                wheel(.frontLeft, \.frontLeft, width: wheelWidth)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                wheel(.frontRight, \.frontRight, width: wheelWidth)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                wheel(.rearLeft, \.rearLeft, width: wheelWidth)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                wheel(.rearRight, \.rearRight, width: wheelWidth)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            }
+            .padding(inset)
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+        .aspectRatio(0.95, contentMode: .fit)
+        .background(Color.gray.opacity(0.10))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+
+    private func wheel(
+        _ position: WheelView.Position,
+        _ keyPath: KeyPath<WheelHeights, Double>,
+        width: Double
+    ) -> some View {
+        WheelView(position: position, height: wheelHeight(keyPath))
+            .frame(width: width)
+    }
+
+    /// iPad en paysage : pas de schéma (il serait pivoté par rapport au
+    /// capteur) ; consigne et valeurs nommées, jamais placées à tort.
+    private var landscapeNotice: some View {
+        VStack(spacing: 12) {
+            Label("Posez l’iPad à plat en portrait, haut de l’iPad vers l’avant du véhicule.", systemImage: "rectangle.portrait.rotate")
+                .font(.headline)
+                .multilineTextAlignment(.center)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), spacing: 10)], spacing: 10) {
+                WheelView(position: .frontLeft, height: wheelHeight(\.frontLeft))
+                WheelView(position: .frontRight, height: wheelHeight(\.frontRight))
+                WheelView(position: .rearLeft, height: wheelHeight(\.rearLeft))
+                WheelView(position: .rearRight, height: wheelHeight(\.rearRight))
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity)
+        .background(Color.gray.opacity(0.10))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+
+    private var placementHint: some View {
+        Group {
+            if isPad {
+                Text("Haut de l’iPad vers l’avant du véhicule")
+            } else {
+                Text("Haut de l’iPhone vers l’avant du véhicule")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .accessibilityIdentifier("placementHint")
+    }
+
+    private var reminder: some View {
+        Text("Valeurs indicatives. Vérifiez toujours le calage avant de descendre du véhicule.")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .accessibilityIdentifier("reminderText")
+    }
+
+    // MARK: Réglages en bas
+
+    private var settingsSection: some View {
+        VStack(spacing: 16) {
+            NavigationLink {
+                DimensionsView()
+            } label: {
+                Label("Dimensions du véhicule", systemImage: "ruler")
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("dimensionsButton")
+
+            // Valeurs personnalisées
+            Text("Empattement : \(empattement, specifier: "%.2f") m    •    Voie : \(voie, specifier: "%.2f") m")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            // Calibration du gyroscope
+            NavigationLink {
+                CalibrationView(motion: motion)
+            } label: {
+                Label("Calibration du gyroscope", systemImage: "scope")
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("calibrationButton")
         }
     }
 }

@@ -1,0 +1,1 @@
+First version of CamparNiv: block heights for the four wheels from the measured tilt, calibration, vehicle dimensions and usage warning.
