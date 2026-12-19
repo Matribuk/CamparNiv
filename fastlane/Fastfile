@@ -4,6 +4,7 @@
 # Elles demandent une confirmation, sauf si CAMPARNIV_CONFIRM=1 est défini.
 
 default_platform(:ios)
+skip_docs # garde fastlane/README.md rédigé à la main
 
 SCHEME_TESTS = "CamparNivUnitTests"
 SCHEME_APP   = "CamparNiv"
