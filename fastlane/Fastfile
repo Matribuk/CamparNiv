@@ -51,8 +51,13 @@ platform :ios do
   CAPTURES_SCENES    = %w[01_Calage 02_Horizontal 03_Dimensions 04_Calibration 05_Sombre]
 
   desc "Captures FR/EN sur trois appareils (cinq scènes), puis copies README (rien n'est envoyé)."
-  lane :screenshots do
-    capture_screenshots
+  desc "Options : device:\"iPhone 18 Pro\" (un seul appareil, sans contrôle ni copies) ; capture:false (contrôle et copies seulement)."
+  lane :screenshots do |options|
+    if options[:device]
+      capture_screenshots(devices: [options[:device]], clear_previous_screenshots: false)
+      next
+    end
+    capture_screenshots unless options[:capture] == false
     dossier = File.expand_path("screenshots", __dir__)
     attendues = CAPTURES_LANGUES.product(CAPTURES_APPAREILS, CAPTURES_SCENES).map do |langue, appareil, scene|
       File.join(dossier, langue, "#{appareil}-#{scene}.png")

@@ -19,5 +19,6 @@ output_directory("./fastlane/screenshots")
 clear_previous_screenshots(true)
 override_status_bar(true)   # 9:41, batterie pleine, réseau plein
 skip_open_summary(true)
+concurrent_simulators(false) # un simulateur à la fois : moins de disque et de mémoire
 stop_after_first_error(true)
 derived_data_path("./build/DerivedData-snapshot")
