@@ -3,7 +3,7 @@ CamparNiv vous aide à caler votre camping-car. Pour chaque roue, l'application 
 Comment s'en servir
 • Posez l'iPhone ou l'iPad à plat dans le véhicule, le haut de l'appareil tourné vers l'avant du véhicule.
 • Saisissez l'empattement et la voie de votre véhicule, en centimètres.
-• Si besoin, calibrez l'appareil à sa position habituelle : les inclinaisons affichées reviennent à zéro.
+• Une seule fois, véhicule déjà à l'horizontale (vérifié avec un niveau), calibrez l'appareil à sa position habituelle pour l'enregistrer comme référence. Ne recalibrez pas sur un terrain en pente.
 • Calez chaque roue selon la hauteur affichée. Un bandeau signale lorsque le véhicule est de niveau.
 
 Fonctionnalités

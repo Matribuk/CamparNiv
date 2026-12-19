@@ -715,19 +715,19 @@
         }
       }
     },
-    "Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.": {
+    "À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence."
+            "value": "À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPad dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place the iPad in its usual position in the motorhome, then calibrate that position as the reference."
+            "value": "Do this only once, with the vehicle already level (checked with a spirit level): place the iPad in its usual position in the motorhome, then calibrate to save that position as the reference. Do not recalibrate on sloping ground."
           }
         }
       }
@@ -749,19 +749,19 @@
         }
       }
     },
-    "Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence.": {
+    "À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez cette position comme référence."
+            "value": "À faire une seule fois, véhicule déjà à l’horizontale (vérifié avec un niveau) : posez l’iPhone dans sa position habituelle dans le camping-car, puis calibrez pour enregistrer cette position comme référence. Ne recalibrez pas sur un terrain en pente."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place the iPhone in its usual position in the motorhome, then calibrate that position as the reference."
+            "value": "Do this only once, with the vehicle already level (checked with a spirit level): place the iPhone in its usual position in the motorhome, then calibrate to save that position as the reference. Do not recalibrate on sloping ground."
           }
         }
       }

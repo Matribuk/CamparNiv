@@ -3,7 +3,7 @@ CamparNiv helps you level your motorhome. For each wheel, the app shows the heig
 How to use it
 • Place your iPhone or iPad flat in the vehicle, with the top of the device pointing to the front of the vehicle.
 • Enter the wheelbase and track of your vehicle, in centimeters.
-• If needed, calibrate the device at its usual position: the displayed tilt returns to zero.
+• Only once, with the vehicle already level (checked with a spirit level), calibrate the device at its usual position to save it as the reference. Do not recalibrate on sloping ground.
 • Block each wheel to the height shown. A banner appears when the vehicle is level.
 
 Features
