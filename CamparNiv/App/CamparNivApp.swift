@@ -10,6 +10,9 @@ struct CamparNivApp: App {
     init() {
         let configuration = LaunchConfiguration()
         let store = configuration.makeStore()
+        if configuration.isDemo && configuration.demoAcceptsDisclaimer {
+            DisclaimerState(defaults: store).accept()
+        }
         self.configuration = configuration
         self.store = store
         _motion = StateObject(wrappedValue: configuration.makeMotionManager(store: store))
@@ -17,7 +20,7 @@ struct CamparNivApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LevelView(motion: motion)
+            RootView(motion: motion)
                 .defaultAppStorage(store)
                 .preferredColorScheme(configuration.demoColorScheme)
         }
